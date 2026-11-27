@@ -83,6 +83,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 #bmenu{position:fixed;z-index:40;min-width:150px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px #0004;padding:4px;font-size:13px}
 .bmi{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:5px;cursor:pointer}
 .bmi:hover{background:var(--bg)}
+.bsep{height:1px;margin:4px 2px;background:var(--line)}
 .bmi.off{opacity:.4;cursor:default;pointer-events:none}
 .bmi iconify-icon{font-size:14px;color:var(--mut)}
 .CodeMirror-cursor{border-left-color:var(--ink)}
@@ -425,16 +426,28 @@ function showBlockMenu(x,y,node){
     const code=ser([node]);
     cmtItem=['Comment','lucide:message-square',single||/\x3C!--|--\x3E/.test(code),()=>loc.list.splice(loc.i,1,{type:'comment',text:code})];
   }
+  // Documentation page for this block's tag (disabled for unknown blocks).
+  const helpTag=node.type==='doctype'?'doctype':node.type==='comment'?'comment':(node.type==='el'&&HUE[node.tag]!==undefined?node.tag:null);
+  const isHn=/^h[1-6]$/.test(helpTag||'');
+  const w3sUrl=helpTag?'https://www.w3schools.com/tags/'+(isHn?'tag_hn':'tag_'+helpTag)+'.asp':'';
+  const mdnUrl=!helpTag?'':helpTag==='doctype'?'https://developer.mozilla.org/en-US/docs/Glossary/Doctype'
+    :helpTag==='comment'?'https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Comments'
+    :'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/'+(isHn?'Heading_Elements':helpTag);
   const items=[
     cmtItem,
     ['Duplicate','lucide:copy',single,()=>loc.list.splice(loc.i+1,0,JSON.parse(JSON.stringify(node)))],
     ['Move up','lucide:chevron-up',loc.i===0,()=>{const[a]=loc.list.splice(loc.i,1);loc.list.splice(loc.i-1,0,a);}],
     ['Move down','lucide:chevron-down',loc.i===loc.list.length-1,()=>{const[a]=loc.list.splice(loc.i,1);loc.list.splice(loc.i+1,0,a);}],
-    ['Delete','lucide:trash-2',false,()=>loc.list.splice(loc.i,1)]];
+    ['Delete','lucide:trash-2',false,()=>loc.list.splice(loc.i,1)],
+    null,
+    ['Help (W3Schools)','lucide:circle-question-mark',!helpTag,()=>window.open(w3sUrl,'_blank','noopener'),true],
+    ['Help (MDN)','lucide:circle-question-mark',!helpTag,()=>window.open(mdnUrl,'_blank','noopener'),true]];
   const m=h('div',{id:'bmenu'});
-  items.forEach(([label,icon,off,fn])=>{
+  items.forEach(item=>{
+    if(!item){m.append(h('div',{className:'bsep'}));return;}
+    const[label,icon,off,fn,noEdit]=item;
     const it=h('div',{className:'bmi'+(off?' off':'')},h('iconify-icon',{icon}),label);
-    if(!off)it.addEventListener('click',ev=>{ev.stopPropagation();closeBlockMenu();edit(fn,true);});
+    if(!off)it.addEventListener('click',ev=>{ev.stopPropagation();closeBlockMenu();noEdit?fn():edit(fn,true);});
     m.append(it);});
   document.body.append(m);
   // keep the menu inside the viewport
