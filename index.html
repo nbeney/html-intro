@@ -90,6 +90,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 .textb{background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:none;display:flex;align-items:center;gap:6px;padding:3px 6px}
 .textb input{flex:1;min-width:0;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:13px system-ui;background:var(--bg);color:var(--ink)}
 .rawta{flex:1;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);resize:vertical;white-space:pre;overflow:auto;max-height:180px}
+.brick.unk{--c:#fff3b0;color:#3d3400;outline:2px dashed rgba(61,52,0,.45);outline-offset:-4px}
 .brick.cmt{--c:#d3d7dc;color:#2b2f36}
 .pb.cmt{background:#d3d7dc;color:#2b2f36}
 .textb .x{background:var(--line);color:var(--ink);margin:0}
@@ -194,7 +195,7 @@ dialog#dlg div{display:flex;gap:8px}
      so the Examples menu (task 8.2) can build itself from it (Req 3.2, 3.3). -->
 <script src="examples.js"></script>
 <script>
-const VOID=new Set(['meta','img','br','hr']);
+const VOID=new Set(['area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr']);
 /* ---------- palette data model: ordered GROUPS (Phase 1: a,b,c,e,f,g,h,i — no group d) ----------
    Group  = { key, name, hue, icon, members: Member[] }
    Member = { tag, desc?, attr? }   // attr marks the script-with-src variant */
@@ -205,12 +206,14 @@ const GROUPS=[
     {tag:'head',desc:'Hidden page settings'},
     {tag:'title',desc:'Name shown in the browser tab'},
     {tag:'meta',desc:'Page setting (charset, viewport…)'},
+    {tag:'link',desc:'Connect a file, such as a style sheet'},
     {tag:'body',desc:'Everything you can see'},
     {tag:'comment',desc:'A note that is not shown on the page'}]},
   {key:'b',name:'Structure',hue:195,icon:'lucide:layout-template',members:[
     {tag:'div',desc:'A box to group things'},
     {tag:'header',desc:'Top part of a page or section'},
     {tag:'footer',desc:'Bottom part of a page or section'},
+    {tag:'nav',desc:'A group of navigation links'},
     {tag:'section',desc:'A themed part of the page'},
     {tag:'article',desc:'A self-contained piece'},
     {tag:'br',desc:'A line break'},
@@ -226,11 +229,13 @@ const GROUPS=[
     {tag:'span',desc:'A little piece of text'},
     {tag:'a',desc:'A link to another page'},
     {tag:'strong',desc:'Bold, important text'},
-    {tag:'em',desc:'Italic, emphasised text'}]},
+    {tag:'em',desc:'Italic, emphasised text'},
+    {tag:'mark',desc:'Highlighted text'}]},
   {key:'e',name:'Media',hue:160,icon:'lucide:image',members:[
     {tag:'video',desc:'Play a video'},
     {tag:'audio',desc:'Play a sound'},
-    {tag:'img',desc:'Show a picture'}]},
+    {tag:'img',desc:'Show a picture'},
+    {tag:'picture',desc:'A picture with a choice of image files'}]},
   {key:'f',name:'Forms',hue:25,icon:'lucide:square-mouse-pointer',members:[
     {tag:'form',desc:'A form to fill in'},
     {tag:'input',desc:'A box to type into'},
@@ -274,7 +279,7 @@ for(const g of GROUPS)for(const m of g.members){
 const PALETTE=[...new Set(GROUPS.flatMap(g=>g.members.map(m=>m.tag)))];
 const FIELDS={html:[['lang','Language','en']],meta:[['charset','Charset','utf-8']],
  a:[['href','Goes to','https://…']],img:[['src','Picture','address'],['alt','Describe it','a cat'],['width','Width','100']],
- script:[['src','Script file','app.js']]};
+ script:[['src','Script file','app.js']],link:[['rel','Kind','stylesheet'],['href','File','style.css']]};
 const CAT='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E';
 
 const state={model:[],issues:[]};
@@ -367,17 +372,15 @@ function parse(src){
       stack.length=idx;continue;}
     const tag=m[2].toLowerCase();
     let a=m[3];const selfClose=/(^|[\s"'])\/\s*$/.test(a);if(selfClose)a=a.replace(/\/\s*$/,'');
-    if(!(tag in HUE)||tag==='comment'){
-      issues.add(`<${tag}> has no brick yet (the tag is hidden, its content is kept)`);
-      if(!VOID.has(tag)&&!selfClose)stack.push({tag,node:null});
-      continue;}
+    // Elements with no palette block are still kept and shown, flagged unk (unknown).
+    const unk=!(tag in HUE)||tag==='comment';
     const attrs=[];
     const ar=/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;let x;
     while((x=ar.exec(a))){
       const nm=x[1].toLowerCase();
       if(attrs.some(a=>a.n===nm))continue;
       attrs.push({n:nm,v:x[2]??x[3]??x[4]??(x[0].includes('=')?'':null)});}
-    const node={type:'el',tag,attrs,children:[]};
+    const node={type:'el',tag,attrs,children:[]};if(unk)node.unk=true;
     cont().push(node);
     if(VOID.has(tag)||selfClose)continue;
     stack.push({tag,node});
@@ -516,7 +519,7 @@ function make(tag,variant){
   if(tag==='comment')return{type:'comment',text:'A note'};
   if(tag==='doctype')return{type:'doctype'};
   const T=s=>({type:'text',text:s}),n={type:'el',tag,attrs:[],children:[]};
-  const D={h1:'Heading',h2:'Subheading',p:'Some text',a:'Link text',button:'Click me',li:'Item',dt:'Term',dd:'Description',strong:'Bold text',em:'Italic text',title:'My page'};
+  const D={h1:'Heading',h2:'Subheading',p:'Some text',a:'Link text',button:'Click me',li:'Item',dt:'Term',dd:'Description',strong:'Bold text',em:'Italic text',mark:'Highlighted text',title:'My page'};
   if(tag==='style')n.children.push({type:'text',text:'p {\n  color: red;\n}',raw:true});
   else if(D[tag])n.children.push(T(D[tag]));
   if(tag==='a')setA(n,'href','#');
@@ -525,6 +528,8 @@ function make(tag,variant){
   if(tag==='ul'||tag==='ol')n.children.push(make('li'));
   if(tag==='dl')n.children.push(make('dt'),make('dd'));
   if(tag==='html')n.children.push(make('head'),make('body'));
+  if(tag==='link'){setA(n,'rel','stylesheet');setA(n,'href','style.css');}
+  if(tag==='picture')n.children.push(make('img'));
   return n;
 }
 const findTag=(list,tag)=>{for(const n of list){if(n.type!=='el')continue;if(n.tag===tag)return n;const r=findTag(n.children,tag);if(r)return r;}};
@@ -543,7 +548,7 @@ function canPut(zoneEl,el){
   if(t==='html')return z==='root';
   if(t==='head'||t==='body')return z==='html';
   if(t==='title'||t==='meta')return z==='head';
-  if(z==='head')return t==='title'||t==='meta'||t==='style'||t==='comment';
+  if(z==='head')return t==='title'||t==='meta'||t==='style'||t==='comment'||t==='link'||el.classList.contains('unk');
   return true;
 }
 /* Render an element's opening start tag as HTML with inline, editable attribute
@@ -586,7 +591,8 @@ function renderBrick(n,zones){
   const head=h('div',{className:'head'},
     h('span',{className:'grab',title:'Drag to move'},'⠿'),startTag(n));
   const b=h('div',{className:'brick'},head);
-  b.style.setProperty('--h',HUE[n.tag]);
+  if(n.unk){b.classList.add('unk');b.title=`<${n.tag}> has no block in the palette`;}
+  else b.style.setProperty('--h',HUE[n.tag]);
   b._n=n;b.dataset.tag=n.tag;onBrickClick(b,n);
   if(!VOID.has(n.tag)){
     const z=h('div',{className:'zone'});z.dataset.z=n.tag;
@@ -621,7 +627,7 @@ function paletteMember(tag,variant,desc){
   b.dataset.tag=tag;if(variant)b.dataset.variant=variant;
   if(HUE[tag])b.style.setProperty('--h',HUE[tag]);
   b.addEventListener('click',()=>edit(()=>{
-    const target=tag==='title'||tag==='meta'||tag==='style'?findTag(state.model,'head'):findTag(state.model,'body');
+    const target=tag==='title'||tag==='meta'||tag==='style'||tag==='link'?findTag(state.model,'head'):findTag(state.model,'body');
     (target?target.children:state.model).push(make(tag,variant));},true));
   return b;
 }
