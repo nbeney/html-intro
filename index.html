@@ -371,12 +371,12 @@ function parse(src){
       issues.add(`<${tag}> has no brick yet (the tag is hidden, its content is kept)`);
       if(!VOID.has(tag)&&!selfClose)stack.push({tag,node:null});
       continue;}
-    const allowed=(FIELDS[tag]||[]).map(f=>f[0]),attrs=[];
+    const attrs=[];
     const ar=/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;let x;
     while((x=ar.exec(a))){
       const nm=x[1].toLowerCase();
-      if(allowed.includes(nm))attrs.push({n:nm,v:x[2]??x[3]??x[4]??''});
-      else issues.add(`“${nm}” on <${tag}> has no field (it would be lost)`);}
+      if(attrs.some(a=>a.n===nm))continue;
+      attrs.push({n:nm,v:x[2]??x[3]??x[4]??(x[0].includes('=')?'':null)});}
     const node={type:'el',tag,attrs,children:[]};
     cont().push(node);
     if(VOID.has(tag)||selfClose)continue;
@@ -398,7 +398,8 @@ function serNode(n,d){
     return p+'\x3C!--\n'+n.text.split('\n').map(l=>l?p+'  '+l:l).join('\n')+'\n'+p+'--\x3E';}
   if(n.type==='text'&&n.raw)return n.text.split('\n').map(l=>l?p+l:l).join('\n');
   if(n.type==='text')return p+n.text.trim();
-  const at=n.attrs.filter(a=>a.v!=='').map(a=>` ${a.n}="${esc(a.v)}"`).join('');
+  const known=(FIELDS[n.tag]||[]).map(f=>f[0]);
+  const at=n.attrs.filter(a=>a.v!==''||!known.includes(a.n)).map(a=>a.v===null?` ${a.n}`:` ${a.n}="${esc(a.v)}"`).join('');
   const open=`<${n.tag}${at}>`,close=`</${n.tag}>`;
   if(VOID.has(n.tag))return p+open;
   if(!n.children.length)return p+open+close;
@@ -551,7 +552,13 @@ function canPut(zoneEl,el){
    No friendly NAME label is shown — only the real tag text (Req 9.2, 8.8). */
 function startTag(n){
   const t=h('code',{className:'tag'},`<${n.tag}`);
-  (FIELDS[n.tag]||[]).forEach(([k,label,ph])=>{
+  const F=FIELDS[n.tag]||[];
+  // Every attribute from the source, in source order, then any known fields not yet set.
+  const names=[...n.attrs.map(a=>a.n),...F.map(f=>f[0]).filter(k=>!n.attrs.some(a=>a.n===k))];
+  names.forEach(k=>{
+    const a=n.attrs.find(a=>a.n===k);
+    if(a&&a.v===null){t.append(` ${k}`);return;}          // bare attribute, e.g. disabled
+    const f=F.find(f=>f[0]===k),label=f?f[1]:k,ph=f?f[2]:'';
     const i=h('input',{className:'ai',value:getA(n,k),placeholder:ph,title:label,size:1,
       on:{input(){i.size=Math.max(1,i.value.length||ph.length);edit(()=>setA(n,k,i.value),false);}}});
     i.size=Math.max(1,(getA(n,k)||ph).length);
