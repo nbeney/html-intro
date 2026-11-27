@@ -77,7 +77,6 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 .CodeMirror{height:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--ink)}
 #preview{flex:1;border:0;background:#fff;width:100%}
 .brick{--c:hsl(var(--h,215) 62% 42%);background:var(--c);color:#fff;border-radius:10px;margin:6px 0;box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.brick.locked{--c:hsl(215 14% 46%)}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 8px}
 .grab{cursor:grab;font-weight:700;user-select:none;touch-action:none}
 .lab{font-weight:700}
@@ -342,7 +341,7 @@ function parse(src){
     const s=m[0];
     if(s.startsWith('\x3C!--')){cont().push({type:'comment',text:dedent(s.slice(4,-3))});continue;}
     if(/^<!doctype/i.test(s)){
-      if(/^<!doctype\s+html\s*>$/i.test(s))cont().push({type:'doctype'});else issues.add('This doctype isn’t <!DOCTYPE html>');
+      if(/^<!doctype\s+html\s*>$/i.test(s))cont().push({type:'doctype'});else issues.add('This doctype isn’t <!doctype html>');
       continue;}
     if(m[1]){
       const tag=m[1].toLowerCase();let idx=-1;
@@ -377,7 +376,7 @@ const esc=v=>v.replace(/"/g,'&quot;');
 function ser(nodes,d=0){return nodes.map(n=>serNode(n,d)).join('\n');}
 function serNode(n,d){
   const p='  '.repeat(d);
-  if(n.type==='doctype')return p+'<!DOCTYPE html>';
+  if(n.type==='doctype')return p+'<!doctype html>';
   if(n.type==='comment'){
     if(!n.text.includes('\n'))return p+'\x3C!-- '+n.text.trim()+' --\x3E';
     return p+'\x3C!--\n'+n.text.split('\n').map(l=>l?p+'  '+l:l).join('\n')+'\n'+p+'--\x3E';}
@@ -498,6 +497,7 @@ function edit(fn,structural){
 function make(tag,variant){
   if(tag==='text')return{type:'text',text:'Some text'};
   if(tag==='comment')return{type:'comment',text:'A note'};
+  if(tag==='doctype')return{type:'doctype'};
   const T=s=>({type:'text',text:s}),n={type:'el',tag,attrs:[],children:[]};
   const D={h1:'Heading',h2:'Subheading',p:'Some text',a:'Link text',button:'Click me',li:'Item',dt:'Term',dd:'Description',strong:'Bold text',em:'Italic text',title:'My page'};
   if(tag==='style')n.children.push({type:'text',text:'p {\n  color: red;\n}',raw:true});
@@ -543,7 +543,7 @@ function startTag(n){
   return t;
 }
 function renderBrick(n,zones){
-  if(n.type==='doctype'){const b=h('div',{className:'brick locked'},h('div',{className:'head'},h('span',{className:'grab',title:'Drag to move'},'⠿'),h('code',{},'<!DOCTYPE html>')));b._n=n;b.dataset.tag='doctype';onBrickClick(b,n);return b;}
+  if(n.type==='doctype'){const b=h('div',{className:'brick'},h('div',{className:'head'},h('span',{className:'grab',title:'Drag to move'},'⠿'),h('code',{},'<!doctype html>')));b.style.setProperty('--h',HUE.doctype);b._n=n;b.dataset.tag='doctype';onBrickClick(b,n);return b;}
   if(n.type==='comment'){
     const ta=h('textarea',{className:'rawta',value:n.text,spellcheck:false,wrap:'off',on:{input(){ta.rows=Math.max(2,ta.value.split('\n').length);edit(()=>{n.text=ta.value;},false);}}});
     ta.rows=Math.max(2,n.text.split('\n').length);
@@ -560,10 +560,9 @@ function renderBrick(n,zones){
     const i=h('input',{value:n.text,on:{input(){edit(()=>{n.text=i.value;},false);}}});
     const b=h('div',{className:'brick textb'},h('span',{className:'grab',title:'Drag to move'},'⠿'),i);
     b._n=n;b.dataset.tag='text';onBrickClick(b,n);return b;}
-  const locked=['html','head','body'].includes(n.tag);
   const head=h('div',{className:'head'},
     h('span',{className:'grab',title:'Drag to move'},'⠿'),startTag(n));
-  const b=h('div',{className:'brick'+(locked?' locked':'')},head);
+  const b=h('div',{className:'brick'},head);
   b.style.setProperty('--h',HUE[n.tag]);
   b._n=n;b.dataset.tag=n.tag;onBrickClick(b,n);
   if(!VOID.has(n.tag)){
@@ -595,7 +594,7 @@ function renderBlocks(){
    sits at the top so that capability is never lost. */
 function paletteMember(tag,variant,desc){
   const b=h('div',{className:'brick pb'+(tag==='text'?' textb':''),title:desc||DESC[tag]||''},
-    tag==='text'?'⠿ Text':[h('code',{},tag==='comment'?'<!-- -->':`<${tag}>`)]);
+    tag==='text'?'⠿ Text':[h('code',{},tag==='comment'?'<!-- -->':tag==='doctype'?'<!doctype html>':`<${tag}>`)]);
   b.dataset.tag=tag;if(variant)b.dataset.variant=variant;
   if(HUE[tag])b.style.setProperty('--h',HUE[tag]);
   b.addEventListener('click',()=>edit(()=>{
@@ -779,7 +778,7 @@ function buildExamples(){
    The fallback document used when neither a share hash nor a usable saved value is
    available (Req 6.3). This is the exact starter template that was previously inlined
    at boot. */
-const DEFAULT_HTML=`<!DOCTYPE html>
+const DEFAULT_HTML=`<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
