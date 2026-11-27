@@ -565,7 +565,8 @@ function startTag(n){
   const t=h('code',{className:'tag'},`<${n.tag}`);
   const F=FIELDS[n.tag]||[];
   // Every attribute from the source, in source order, then any known fields not yet set.
-  const names=[...n.attrs.map(a=>a.n),...F.map(f=>f[0]).filter(k=>!n.attrs.some(a=>a.n===k))];
+  // Inline <script> (no src): don't offer an empty src field.
+  const names=[...n.attrs.map(a=>a.n),...F.map(f=>f[0]).filter(k=>!n.attrs.some(a=>a.n===k)&&!(n.tag==='script'&&k==='src'))];
   names.forEach(k=>{
     const a=n.attrs.find(a=>a.n===k);
     if(a&&a.v===null){t.append(` ${k}`);return;}          // bare attribute, e.g. disabled
@@ -600,7 +601,10 @@ function renderBrick(n,zones){
   if(n.unk){b.classList.add('unk');b.title=`<${n.tag}> has no block in the palette`;}
   else b.style.setProperty('--h',HUE[n.tag]);
   b._n=n;b.dataset.tag=n.tag;onBrickClick(b,n);
-  if(!VOID.has(n.tag)){
+  if(n.tag==='script'&&n.attrs.some(a=>a.n==='src')){
+    // External script: its content is not shown (the model keeps any children untouched).
+    head.append(h('code',{className:'tag'},`</${n.tag}>`));
+  }else if(!VOID.has(n.tag)){
     const z=h('div',{className:'zone'});z.dataset.z=n.tag;
     n.children.forEach(c=>z.append(renderBrick(c,zones)));
     zones.push(z);b._z=z;
