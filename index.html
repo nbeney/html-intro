@@ -75,6 +75,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 #canvas{flex:1;overflow:auto;padding:8px 10px;min-height:80px}
 #ed{flex:1;min-height:0}
 .CodeMirror{height:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--ink)}
+/* Hover highlight: only the innermost hovered placed block (not palette chips). */
+#canvas .brick:hover:not(:has(.brick:hover)){outline:2px solid var(--ink);outline-offset:1px}
 #bmenu{position:fixed;z-index:40;min-width:150px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px #0004;padding:4px;font-size:13px}
 .bmi{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:5px;cursor:pointer}
 .bmi:hover{background:var(--bg)}
