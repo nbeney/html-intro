@@ -188,6 +188,8 @@ dialog#dlg div{display:flex;gap:8px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+<!-- Emmet abbreviations (e.g. ul>li*3 then Tab). Registers emmet* commands on CodeMirror. -->
+<script src="https://cdn.jsdelivr.net/npm/@emmetio/codemirror-plugin@1.2.4/dist/browser.js"></script>
 <!-- Examples data: defines window.HTMLB_EXAMPLES; loaded before the main script
      so the Examples menu (task 8.2) can build itself from it (Req 3.2, 3.3). -->
 <script src="examples.js"></script>
@@ -277,8 +279,18 @@ const CAT='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 view
 
 const state={model:[],issues:[]};
 const $=id=>document.getElementById(id);
+/* Run an Emmet command when the plugin loaded; if it has nothing to do (returns
+   CodeMirror.Pass) or the plugin is missing, fall back to the given command. */
+function emmetOr(cmd,fallback){
+  return ed=>{
+    const f=CodeMirror.commands[cmd];
+    const r=f?f(ed):CodeMirror.Pass;
+    if(r!==CodeMirror.Pass)return r;
+    return fallback?ed.execCommand(fallback):CodeMirror.Pass;
+  };
+}
 const cm=CodeMirror($('ed'),{mode:'htmlmixed',lineNumbers:true,autoCloseTags:true,indentUnit:2,tabSize:2,undoDepth:0,
-  extraKeys:{Tab:'indentMore','Shift-Tab':'indentLess','Ctrl-/':'toggleComment','Cmd-/':'toggleComment'}});
+  extraKeys:{Tab:emmetOr('emmetExpandAbbreviation','indentMore'),Esc:emmetOr('emmetResetAbbreviation'),Enter:emmetOr('emmetInsertLineBreak','newlineAndIndent'),'Shift-Tab':'indentLess','Ctrl-/':'toggleComment','Cmd-/':'toggleComment'}});
 /* ---------- CodeMirror bridge: HTML text is the single source of truth ----------
    getSource() reads the editor; setSource() writes it programmatically.
    setSource() no-ops when the text is unchanged and otherwise replaces the whole
