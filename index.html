@@ -56,8 +56,8 @@ header iconify-icon{font-size:16px}
 .hbtn:hover{color:var(--ink)}
 main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10px;padding:10px}
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
-.pane>h2{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0;padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pill{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:var(--ok)}
+.pane>h2{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0;padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:flex-start;align-items:center;gap:8px}
+.pill{margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:var(--ok)}
 /* Help control + shared tooltip (adapted from pywatch). A .help icon is a clickable
    cursor icon in a pane header; clicking it shows the single #tip popup positioned
    under the icon. #tip is fixed, dark and small. (Req 8.2, 12.2, 13.2) */
@@ -177,7 +177,7 @@ dialog#dlg div{display:flex;gap:8px}
 </header>
 <main>
   <section class="pane" id="blockpane">
-    <h2>BLOCKS <iconify-icon class="help" icon="lucide:help-circle" data-tip="Drag blocks into your page, or click a block to add it. Each coloured group holds related HTML elements."></iconify-icon> <button id="undo" class="hbtn" title="Undo (Ctrl-Z)"><iconify-icon icon="lucide:rotate-ccw"></iconify-icon></button><button id="redo" class="hbtn" title="Redo (Ctrl-Y)"><iconify-icon icon="lucide:rotate-cw"></iconify-icon></button> <span class="pill" id="pill">✓ matches the text</span></h2>
+    <h2>BLOCKS <iconify-icon class="help" icon="lucide:help-circle" data-tip="Drag blocks into your page, or click a block to add it. Each coloured group holds related HTML elements."></iconify-icon> <span class="pill" id="pill">✓ matches the text</span></h2>
     <div id="banner"></div>
     <div class="work">
       <div class="pal"><h3>Drag me ➜</h3><div id="pal"></div><div class="trash" id="trash">🗑 Delete</div></div>
@@ -839,8 +839,6 @@ cm.on('change',(_,ch)=>{if(ch.origin==='setValue')return;fromText();});
    works whether or not the editor has focus and preventDefault stops CodeMirror's
    now-inert key from doing anything. The Ctrl-/ comment toggle and plain typing are
    untouched because only Z/Y with the primary modifier are intercepted. (Req 11.2-11.4) */
-$('undo').onclick=undo;
-$('redo').onclick=redo;
 document.addEventListener('keydown',e=>{
   const mod=e.ctrlKey||e.metaKey;if(!mod)return;
   const k=e.key.toLowerCase();
