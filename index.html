@@ -240,7 +240,10 @@ const GROUPS=[
   {key:'h',name:'Lists',hue:40,icon:'lucide:list',members:[
     {tag:'ul',desc:'A bullet list'},
     {tag:'ol',desc:'A numbered list'},
-    {tag:'li',desc:'An item in a list'}]},
+    {tag:'li',desc:'An item in a list'},
+    {tag:'dl',desc:'A list of terms and descriptions'},
+    {tag:'dt',desc:'A term in a description list'},
+    {tag:'dd',desc:'The description of a term'}]},
   {key:'i',name:'Script',hue:275,icon:'lucide:braces',members:[
     {tag:'script',attr:'src',desc:'Load JavaScript from a file'},
     {tag:'script',desc:'Inline JavaScript'}]},
@@ -491,13 +494,14 @@ function edit(fn,structural){
 function make(tag,variant){
   if(tag==='text')return{type:'text',text:'Some text'};
   const T=s=>({type:'text',text:s}),n={type:'el',tag,attrs:[],children:[]};
-  const D={h1:'Heading',h2:'Subheading',p:'Some text',a:'Link text',button:'Click me',li:'Item',strong:'Bold text',em:'Italic text',title:'My page'};
+  const D={h1:'Heading',h2:'Subheading',p:'Some text',a:'Link text',button:'Click me',li:'Item',dt:'Term',dd:'Description',strong:'Bold text',em:'Italic text',title:'My page'};
   if(tag==='style')n.children.push({type:'text',text:'p {\n  color: red;\n}',raw:true});
   else if(D[tag])n.children.push(T(D[tag]));
   if(tag==='a')setA(n,'href','#');
   if(tag==='img'){setA(n,'src',CAT);setA(n,'alt','A cat');setA(n,'width','100');}
   if(tag==='script'&&variant==='src')setA(n,'src','app.js');
   if(tag==='ul'||tag==='ol')n.children.push(make('li'));
+  if(tag==='dl')n.children.push(make('dt'),make('dd'));
   return n;
 }
 const findTag=(list,tag)=>{for(const n of list){if(n.type!=='el')continue;if(n.tag===tag)return n;const r=findTag(n.children,tag);if(r)return r;}};
