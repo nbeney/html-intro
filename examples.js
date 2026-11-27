@@ -8,9 +8,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Hello page',
       code: `<!DOCTYPE html>
+<!-- Basics - Hello page -->
 <html>
     <head>
-        <title>My First Page</title>
+        <title>Basics - Hello page</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -22,9 +23,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'All about me',
       code: `<!DOCTYPE html>
+<!-- Basics - All about me -->
 <html>
     <head>
-        <title>All About Me</title>
+        <title>Basics - All about me</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -48,9 +50,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Headings and paragraphs',
       code: `<!DOCTYPE html>
+<!-- Text - Headings and paragraphs -->
 <html>
     <head>
-        <title>Headings</title>
+        <title>Text - Headings and paragraphs</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -71,9 +74,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'A short poem',
       code: `<!DOCTYPE html>
+<!-- Text - A short poem -->
 <html>
     <head>
-        <title>My Poem</title>
+        <title>Text - A short poem</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -91,9 +95,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Shopping list',
       code: `<!DOCTYPE html>
+<!-- Lists & Links - Shopping list -->
 <html>
     <head>
-        <title>Shopping List</title>
+        <title>Lists & Links - Shopping list</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -110,9 +115,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Top 3 games',
       code: `<!DOCTYPE html>
+<!-- Lists & Links - Top 3 games -->
 <html>
     <head>
-        <title>My Top 3 Games</title>
+        <title>Lists & Links - Top 3 games</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -128,9 +134,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Links to websites',
       code: `<!DOCTYPE html>
+<!-- Lists & Links - Links to websites -->
 <html>
     <head>
-        <title>Fun Links</title>
+        <title>Lists & Links - Links to websites</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -152,9 +159,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'A picture',
       code: `<!DOCTYPE html>
+<!-- Images & Media - A picture -->
 <html>
     <head>
-        <title>My Picture</title>
+        <title>Images & Media - A picture</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -167,9 +175,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Play a video',
       code: `<!DOCTYPE html>
+<!-- Images & Media - Play a video -->
 <html>
     <head>
-        <title>My Video</title>
+        <title>Images & Media - Play a video</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -184,9 +193,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Ask a question',
       code: `<!DOCTYPE html>
+<!-- Forms - Ask a question -->
 <html>
     <head>
-        <title>Question Form</title>
+        <title>Forms - Ask a question</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -202,9 +212,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Pick a favourite',
       code: `<!DOCTYPE html>
+<!-- Forms - Pick a favourite -->
 <html>
     <head>
-        <title>Favourite Fruit</title>
+        <title>Forms - Pick a favourite</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -226,9 +237,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'A simple table',
       code: `<!DOCTYPE html>
+<!-- Tables - A simple table -->
 <html>
     <head>
-        <title>My Table</title>
+        <title>Tables - A simple table</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -255,9 +267,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Page with sections',
       code: `<!DOCTYPE html>
+<!-- Layout - Page with sections -->
 <html>
     <head>
-        <title>My Website</title>
+        <title>Layout - Page with sections</title>
         <meta charset="utf-8">
     </head>
     <body>
@@ -281,9 +294,10 @@ window.HTMLB_EXAMPLES = {
     {
       title: 'Boxes with a divider',
       code: `<!DOCTYPE html>
+<!-- Layout - Boxes with a divider -->
 <html>
     <head>
-        <title>Boxes</title>
+        <title>Layout - Boxes with a divider</title>
         <meta charset="utf-8">
     </head>
     <body>
