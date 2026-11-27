@@ -75,6 +75,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 #canvas{flex:1;overflow:auto;padding:8px 10px;min-height:80px}
 #ed{flex:1;min-height:0}
 .CodeMirror{height:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--ink)}
+.CodeMirror-cursor{border-left-color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cm-s-default .cm-attribute{color:#7cb7ff}}
+:root[data-theme="dark"] .cm-s-default .cm-attribute{color:#7cb7ff}
 #preview{flex:1;border:0;background:#fff;width:100%}
 .brick{--c:hsl(var(--h,215) 62% 42%);background:var(--c);color:#fff;border-radius:10px;margin:6px 0;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 8px}
