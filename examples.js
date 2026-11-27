@@ -7,7 +7,7 @@ window.HTMLB_EXAMPLES = {
   'Basics': [
     {
       title: 'Hello page',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>My First Page</title>
@@ -21,7 +21,7 @@ window.HTMLB_EXAMPLES = {
     },
     {
       title: 'All about me',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>All About Me</title>
@@ -47,7 +47,7 @@ window.HTMLB_EXAMPLES = {
   'Text': [
     {
       title: 'Headings and paragraphs',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>Headings</title>
@@ -70,7 +70,7 @@ window.HTMLB_EXAMPLES = {
     },
     {
       title: 'A short poem',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>My Poem</title>
@@ -90,7 +90,7 @@ window.HTMLB_EXAMPLES = {
   'Lists & Links': [
     {
       title: 'Shopping list',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>Shopping List</title>
@@ -109,7 +109,7 @@ window.HTMLB_EXAMPLES = {
     },
     {
       title: 'Top 3 games',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>My Top 3 Games</title>
@@ -127,7 +127,7 @@ window.HTMLB_EXAMPLES = {
     },
     {
       title: 'Links to websites',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>Fun Links</title>
@@ -151,7 +151,7 @@ window.HTMLB_EXAMPLES = {
   'Images & Media': [
     {
       title: 'A picture',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>My Picture</title>
@@ -166,7 +166,7 @@ window.HTMLB_EXAMPLES = {
     },
     {
       title: 'Play a video',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>My Video</title>
@@ -183,7 +183,7 @@ window.HTMLB_EXAMPLES = {
   'Forms': [
     {
       title: 'Ask a question',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>Question Form</title>
@@ -201,7 +201,7 @@ window.HTMLB_EXAMPLES = {
     },
     {
       title: 'Pick a favourite',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>Favourite Fruit</title>
@@ -225,7 +225,7 @@ window.HTMLB_EXAMPLES = {
   'Tables': [
     {
       title: 'A simple table',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>My Table</title>
@@ -254,7 +254,7 @@ window.HTMLB_EXAMPLES = {
   'Layout': [
     {
       title: 'Page with sections',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>My Website</title>
@@ -280,7 +280,7 @@ window.HTMLB_EXAMPLES = {
     },
     {
       title: 'Boxes with a divider',
-      code: `<!doctype html>
+      code: `<!DOCTYPE html>
 <html>
   <head>
     <title>Boxes</title>

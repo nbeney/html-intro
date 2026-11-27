@@ -357,7 +357,7 @@ function parse(src){
     const s=m[0];
     if(s.startsWith('\x3C!--')){cont().push({type:'comment',text:dedent(s.slice(4,-3))});continue;}
     if(/^<!doctype/i.test(s)){
-      if(/^<!doctype\s+html\s*>$/i.test(s))cont().push({type:'doctype'});else issues.add('This doctype isn’t <!doctype html>');
+      if(/^<!doctype\s+html\s*>$/i.test(s))cont().push({type:'doctype'});else issues.add('This doctype isn’t <!DOCTYPE html>');
       continue;}
     if(m[1]){
       const tag=m[1].toLowerCase();let idx=-1;
@@ -392,7 +392,7 @@ const esc=v=>v.replace(/"/g,'&quot;');
 function ser(nodes,d=0){return nodes.map(n=>serNode(n,d)).join('\n');}
 function serNode(n,d){
   const p='  '.repeat(d);
-  if(n.type==='doctype')return p+'<!doctype html>';
+  if(n.type==='doctype')return p+'<!DOCTYPE html>';
   if(n.type==='comment'){
     if(!n.text.includes('\n'))return p+'\x3C!-- '+n.text.trim()+' --\x3E';
     return p+'\x3C!--\n'+n.text.split('\n').map(l=>l?p+'  '+l:l).join('\n')+'\n'+p+'--\x3E';}
@@ -559,7 +559,7 @@ function startTag(n){
   return t;
 }
 function renderBrick(n,zones){
-  if(n.type==='doctype'){const b=h('div',{className:'brick'},h('div',{className:'head'},h('span',{className:'grab',title:'Drag to move'},'⠿'),h('code',{},'<!doctype html>')));b.style.setProperty('--h',HUE.doctype);b._n=n;b.dataset.tag='doctype';onBrickClick(b,n);return b;}
+  if(n.type==='doctype'){const b=h('div',{className:'brick'},h('div',{className:'head'},h('span',{className:'grab',title:'Drag to move'},'⠿'),h('code',{},'<!DOCTYPE html>')));b.style.setProperty('--h',HUE.doctype);b._n=n;b.dataset.tag='doctype';onBrickClick(b,n);return b;}
   if(n.type==='comment'){
     const ta=h('textarea',{className:'rawta',value:n.text,spellcheck:false,wrap:'off',on:{input(){ta.rows=Math.max(2,ta.value.split('\n').length);edit(()=>{n.text=ta.value;},false);}}});
     ta.rows=Math.max(2,n.text.split('\n').length);
@@ -609,7 +609,7 @@ function renderBlocks(){
    sits at the top so that capability is never lost. */
 function paletteMember(tag,variant,desc){
   const b=h('div',{className:'brick pb'+(tag==='text'?' textb':'')+(tag==='comment'?' cmt':''),title:desc||DESC[tag]||''},
-    tag==='text'?'⠿ Text':[h('code',{},tag==='comment'?'<!-- -->':tag==='doctype'?'<!doctype html>':`<${tag}>`)]);
+    tag==='text'?'⠿ Text':[h('code',{},tag==='comment'?'<!-- -->':tag==='doctype'?'<!DOCTYPE html>':`<${tag}>`)]);
   b.dataset.tag=tag;if(variant)b.dataset.variant=variant;
   if(HUE[tag])b.style.setProperty('--h',HUE[tag]);
   b.addEventListener('click',()=>edit(()=>{
@@ -793,7 +793,7 @@ function buildExamples(){
    The fallback document used when neither a share hash nor a usable saved value is
    available (Req 6.3). This is the exact starter template that was previously inlined
    at boot. */
-const DEFAULT_HTML=`<!doctype html>
+const DEFAULT_HTML=`<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
