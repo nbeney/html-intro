@@ -300,7 +300,7 @@ function emmetOr(cmd,fallback){
     return fallback?ed.execCommand(fallback):CodeMirror.Pass;
   };
 }
-const cm=CodeMirror($('ed'),{mode:'htmlmixed',lineNumbers:true,autoCloseTags:true,indentUnit:2,tabSize:2,undoDepth:0,
+const cm=CodeMirror($('ed'),{mode:'htmlmixed',lineNumbers:true,autoCloseTags:true,indentUnit:4,tabSize:4,undoDepth:0,
   extraKeys:{Tab:emmetOr('emmetExpandAbbreviation','indentMore'),Esc:emmetOr('emmetResetAbbreviation'),Enter:emmetOr('emmetInsertLineBreak','newlineAndIndent'),'Shift-Tab':'indentLess','Ctrl-/':'toggleComment','Cmd-/':'toggleComment'}});
 /* ---------- CodeMirror bridge: HTML text is the single source of truth ----------
    getSource() reads the editor; setSource() writes it programmatically.
@@ -400,11 +400,11 @@ function parse(src){
 const esc=v=>v.replace(/"/g,'&quot;');
 function ser(nodes,d=0){return nodes.map(n=>serNode(n,d)).join('\n');}
 function serNode(n,d){
-  const p='  '.repeat(d);
+  const p='    '.repeat(d);
   if(n.type==='doctype')return p+'<!DOCTYPE html>';
   if(n.type==='comment'){
     if(!n.text.includes('\n'))return p+'\x3C!-- '+n.text.trim()+' --\x3E';
-    return p+'\x3C!--\n'+n.text.split('\n').map(l=>l?p+'  '+l:l).join('\n')+'\n'+p+'--\x3E';}
+    return p+'\x3C!--\n'+n.text.split('\n').map(l=>l?p+'    '+l:l).join('\n')+'\n'+p+'--\x3E';}
   if(n.type==='text'&&n.raw)return n.text.split('\n').map(l=>l?p+l:l).join('\n');
   if(n.type==='text')return p+n.text.trim();
   const known=(FIELDS[n.tag]||[]).map(f=>f[0]);
