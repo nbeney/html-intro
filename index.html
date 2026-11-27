@@ -321,7 +321,12 @@ function emmetOr(cmd,fallback){
   };
 }
 const cm=CodeMirror($('ed'),{mode:'htmlmixed',lineNumbers:true,autoCloseTags:true,indentUnit:4,tabSize:4,undoDepth:0,
-  extraKeys:{Tab:emmetOr('emmetExpandAbbreviation','indentMore'),Esc:emmetOr('emmetResetAbbreviation'),Enter:emmetOr('emmetInsertLineBreak','newlineAndIndent'),'Shift-Tab':'indentLess','Ctrl-/':'toggleComment','Cmd-/':'toggleComment'}});
+  extraKeys:{Tab:emmetOr('emmetExpandAbbreviation','indentMore'),Esc:ed=>{
+    // Emmet gets first go (it resets a pending abbreviation); otherwise collapse any selection to the caret.
+    const f=CodeMirror.commands.emmetResetAbbreviation;
+    if(f&&f(ed)!==CodeMirror.Pass)return;
+    if(ed.somethingSelected())ed.setCursor(ed.getCursor('head'));else return CodeMirror.Pass;
+  },Enter:emmetOr('emmetInsertLineBreak','newlineAndIndent'),'Shift-Tab':'indentLess','Ctrl-/':'toggleComment','Cmd-/':'toggleComment'}});
 /* ---------- CodeMirror bridge: HTML text is the single source of truth ----------
    getSource() reads the editor; setSource() writes it programmatically.
    setSource() no-ops when the text is unchanged and otherwise replaces the whole
