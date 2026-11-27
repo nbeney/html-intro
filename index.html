@@ -83,6 +83,11 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 .bmi.off{opacity:.4;cursor:default;pointer-events:none}
 .bmi iconify-icon{font-size:14px;color:var(--mut)}
 .CodeMirror-cursor{border-left-color:var(--ink)}
+/* Dark mode: CodeMirror's default selection is light grey, which hides the light text. */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .CodeMirror-selected,:root:not([data-theme="light"]) .CodeMirror-focused .CodeMirror-selected{background:#264f78}
+:root:not([data-theme="light"]) .CodeMirror ::selection{background:#264f78}}
+:root[data-theme="dark"] .CodeMirror-selected,:root[data-theme="dark"] .CodeMirror-focused .CodeMirror-selected{background:#264f78}
+:root[data-theme="dark"] .CodeMirror ::selection{background:#264f78}
 .CodeMirror-gutters{background:var(--bg);border-right:1px solid var(--line)}
 .CodeMirror-linenumber{color:var(--mut)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cm-s-default .cm-attribute{color:#7cb7ff}}
@@ -114,6 +119,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 .ghost{opacity:.35}
 .trash{margin-top:10px;border:2px dashed var(--mut);border-radius:10px;padding:10px 4px;text-align:center;color:var(--mut);font-size:13px;min-height:24px}
 .trash .brick{display:none}
+.trash{transition:background .12s,border-color .12s,color .12s}
+.trash.over{border-style:solid;border-color:#d93025;background:rgba(217,48,37,.15);color:#d93025;font-weight:700}
+.trash.over::after{content:" Release to delete"}
 /* ---------- Collapsible colour-coded palette (task 4.1) ----------
    The palette shows a strip of group icon buttons, one per GROUPS entry (Req 8.3).
    Each group button + its member blocks share a single --h hue (Req 8.4, 14.9).
@@ -683,9 +691,15 @@ function renderBrick(n,zones){
   }
   return b;
 }
+/* Delete-box feedback: while a dragged block is over #trash it gets the .over class
+   (red border/tint, "Release to delete"); cleared when the pointer moves to another
+   drop zone or the drag ends. Sortable has no hover state of its own, so onMove
+   (fired on every candidate target) drives it. */
+const trashOver=e=>{const t=$('trash');if(t)t.classList.toggle('over',e.to===t);};
+const dragEnd=()=>{const t=$('trash');if(t)t.classList.remove('over');commit();};
 function sortable(el,extra){
   if(typeof Sortable==='undefined')return;
-  new Sortable(el,Object.assign({animation:150,ghostClass:'ghost',fallbackOnBody:true,swapThreshold:.65,onEnd:commit},extra));
+  new Sortable(el,Object.assign({animation:150,ghostClass:'ghost',fallbackOnBody:true,swapThreshold:.65,onMove:trashOver,onEnd:dragEnd},extra));
 }
 function renderBlocks(){
   const box=$('canvas'),y=box.scrollTop,zones=[box];
@@ -715,7 +729,7 @@ function paletteMember(tag,variant,desc){
 function buildPalette(){
   const pal=$('pal');pal.innerHTML='';
   const haveSortable=typeof Sortable!=='undefined';
-  const srcSortable=el=>{if(haveSortable)new Sortable(el,{group:{name:'z',pull:'clone',put:false},sort:false,animation:150,ghostClass:'ghost',fallbackOnBody:true,onEnd:commit});};
+  const srcSortable=el=>{if(haveSortable)new Sortable(el,{group:{name:'z',pull:'clone',put:false},sort:false,animation:150,ghostClass:'ghost',fallbackOnBody:true,onMove:trashOver,onEnd:dragEnd});};
   // Free-text block, kept at the top of the palette (creates {type:'text'}).
   const textWrap=h('div',{className:'grp open'},h('div',{className:'gmembers',style:'padding-left:0'},paletteMember('text')));
   pal.append(textWrap);srcSortable(textWrap.querySelector('.gmembers'));
