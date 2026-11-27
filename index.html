@@ -75,6 +75,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 #canvas{flex:1;overflow:auto;padding:8px 10px;min-height:80px}
 #ed{flex:1;min-height:0}
 .CodeMirror{height:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--ink)}
+#canvas .brick{cursor:grab;user-select:none}
+#canvas .brick input,#canvas .brick textarea{cursor:text;user-select:text}
+#canvas .zone{cursor:default}
 /* Hover highlight: only the innermost hovered placed block (not palette chips). */
 #canvas .brick:hover:not(:has(.brick:hover)){outline:2px solid var(--ink);outline-offset:1px}
 #bmenu{position:fixed;z-index:40;min-width:150px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px #0004;padding:4px;font-size:13px}
@@ -705,7 +708,11 @@ function renderBlocks(){
   const box=$('canvas'),y=box.scrollTop,zones=[box];
   box.innerHTML='';box.dataset.z='root';
   state.model.forEach(n=>box.append(renderBrick(n,zones)));
-  zones.forEach(z=>sortable(z,{group:{name:'z',put:(to,from,el)=>canPut(to.el,el)},handle:'.grab',draggable:'.brick'}));
+  zones.forEach(z=>sortable(z,{group:{name:'z',put:(to,from,el)=>canPut(to.el,el)},draggable:'.brick',
+    // Drag from anywhere on a block's coloured background. Not from form controls, and not
+    // from a container's white drop area (that would drag the parent instead of dropping in it).
+    filter:(evt,target)=>!!evt.target.closest('input,textarea,select,button')||!!(target&&target._z&&target._z.contains(evt.target)),
+    preventOnFilter:false}));
   box.scrollTop=y;
 }
 /* ---------- palette: collapsible colour-coded group strip (task 4.1) ----------
