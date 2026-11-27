@@ -90,6 +90,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 .textb{background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:none;display:flex;align-items:center;gap:6px;padding:3px 6px}
 .textb input{flex:1;min-width:0;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:13px system-ui;background:var(--bg);color:var(--ink)}
 .rawta{flex:1;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);resize:vertical;white-space:pre;overflow:auto;max-height:180px}
+.brick.cmt{--c:#d3d7dc;color:#2b2f36}
+.pb.cmt{background:#d3d7dc;color:#2b2f36}
 .textb .x{background:var(--line);color:var(--ink);margin:0}
 .pb{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;margin:4px 0;cursor:grab;font-weight:700;font-size:13px;user-select:none}
 .pb.textb{box-shadow:none}
@@ -547,9 +549,8 @@ function renderBrick(n,zones){
   if(n.type==='comment'){
     const ta=h('textarea',{className:'rawta',value:n.text,spellcheck:false,wrap:'off',on:{input(){ta.rows=Math.max(2,ta.value.split('\n').length);edit(()=>{n.text=ta.value;},false);}}});
     ta.rows=Math.max(2,n.text.split('\n').length);
-    const b=h('div',{className:'brick'},h('div',{className:'head'},h('span',{className:'grab',title:'Drag to move'},'⠿'),h('code',{},'\x3C!--')),
+    const b=h('div',{className:'brick cmt'},h('div',{className:'head'},h('span',{className:'grab',title:'Drag to move'},'⠿'),h('code',{},'\x3C!--')),
       h('div',{style:'padding:0 8px'},ta),h('div',{className:'foot'},'--\x3E'));
-    b.style.setProperty('--h',HUE.comment);
     b._n=n;b.dataset.tag='comment';onBrickClick(b,n);return b;}
   if(n.type==='text'&&n.raw){
     const i=h('textarea',{className:'rawta',value:n.text,spellcheck:false,wrap:'off',on:{input(){i.rows=Math.max(3,i.value.split('\n').length);edit(()=>{n.text=i.value;},false);}}});
@@ -593,7 +594,7 @@ function renderBlocks(){
    Members are drag-clonable into the canvas and also click-to-add. A free-text block
    sits at the top so that capability is never lost. */
 function paletteMember(tag,variant,desc){
-  const b=h('div',{className:'brick pb'+(tag==='text'?' textb':''),title:desc||DESC[tag]||''},
+  const b=h('div',{className:'brick pb'+(tag==='text'?' textb':'')+(tag==='comment'?' cmt':''),title:desc||DESC[tag]||''},
     tag==='text'?'⠿ Text':[h('code',{},tag==='comment'?'<!-- -->':tag==='doctype'?'<!doctype html>':`<${tag}>`)]);
   b.dataset.tag=tag;if(variant)b.dataset.variant=variant;
   if(HUE[tag])b.style.setProperty('--h',HUE[tag]);
