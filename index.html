@@ -90,7 +90,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 .foot{padding:3px 10px 6px}
 .textb{background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:none;display:flex;align-items:center;gap:6px;padding:3px 6px}
 .textb input{flex:1;min-width:0;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:13px system-ui;background:var(--bg);color:var(--ink)}
-.textb textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);resize:vertical;white-space:pre;overflow:auto;max-height:180px}
+.rawta{flex:1;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);resize:vertical;white-space:pre;overflow:auto;max-height:180px}
 .textb .x{background:var(--line);color:var(--ink);margin:0}
 .pb{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;margin:4px 0;cursor:grab;font-weight:700;font-size:13px;user-select:none}
 .pb.textb{box-shadow:none}
@@ -200,7 +200,8 @@ const GROUPS=[
     {tag:'head',desc:'Hidden page settings'},
     {tag:'title',desc:'Name shown in the browser tab'},
     {tag:'meta',desc:'Page setting (charset, viewport…)'},
-    {tag:'body',desc:'Everything you can see'}]},
+    {tag:'body',desc:'Everything you can see'},
+    {tag:'comment',desc:'A note that is not shown on the page'}]},
   {key:'b',name:'Structure',hue:195,icon:'lucide:layout-template',members:[
     {tag:'div',desc:'A box to group things'},
     {tag:'header',desc:'Top part of a page or section'},
@@ -339,7 +340,7 @@ function parse(src){
   while((m=re.exec(src))){
     text(src.slice(last,m.index));last=re.lastIndex;
     const s=m[0];
-    if(s.startsWith('\x3C!--')){issues.add('A comment (\x3C!-- … --\x3E) has no brick');continue;}
+    if(s.startsWith('\x3C!--')){cont().push({type:'comment',text:dedent(s.slice(4,-3))});continue;}
     if(/^<!doctype/i.test(s)){
       if(/^<!doctype\s+html\s*>$/i.test(s))cont().push({type:'doctype'});else issues.add('This doctype isn’t <!DOCTYPE html>');
       continue;}
@@ -351,7 +352,7 @@ function parse(src){
       stack.length=idx;continue;}
     const tag=m[2].toLowerCase();
     let a=m[3];const selfClose=/(^|[\s"'])\/\s*$/.test(a);if(selfClose)a=a.replace(/\/\s*$/,'');
-    if(!(tag in HUE)){
+    if(!(tag in HUE)||tag==='comment'){
       issues.add(`<${tag}> has no brick yet (the tag is hidden, its content is kept)`);
       if(!VOID.has(tag)&&!selfClose)stack.push({tag,node:null});
       continue;}
@@ -377,6 +378,9 @@ function ser(nodes,d=0){return nodes.map(n=>serNode(n,d)).join('\n');}
 function serNode(n,d){
   const p='  '.repeat(d);
   if(n.type==='doctype')return p+'<!DOCTYPE html>';
+  if(n.type==='comment'){
+    if(!n.text.includes('\n'))return p+'\x3C!-- '+n.text.trim()+' --\x3E';
+    return p+'\x3C!--\n'+n.text.split('\n').map(l=>l?p+'  '+l:l).join('\n')+'\n'+p+'--\x3E';}
   if(n.type==='text'&&n.raw)return n.text.split('\n').map(l=>l?p+l:l).join('\n');
   if(n.type==='text')return p+n.text.trim();
   const at=n.attrs.filter(a=>a.v!=='').map(a=>` ${a.n}="${esc(a.v)}"`).join('');
@@ -493,6 +497,7 @@ function edit(fn,structural){
    (variant==='src') gets a src attribute, the inline one gets none (Req 14.8). */
 function make(tag,variant){
   if(tag==='text')return{type:'text',text:'Some text'};
+  if(tag==='comment')return{type:'comment',text:'A note'};
   const T=s=>({type:'text',text:s}),n={type:'el',tag,attrs:[],children:[]};
   const D={h1:'Heading',h2:'Subheading',p:'Some text',a:'Link text',button:'Click me',li:'Item',dt:'Term',dd:'Description',strong:'Bold text',em:'Italic text',title:'My page'};
   if(tag==='style')n.children.push({type:'text',text:'p {\n  color: red;\n}',raw:true});
@@ -520,7 +525,7 @@ function canPut(zoneEl,el){
   if(t==='html')return z==='root';
   if(t==='head'||t==='body')return z==='html';
   if(t==='title'||t==='meta')return z==='head';
-  if(z==='head')return t==='title'||t==='meta'||t==='style';
+  if(z==='head')return t==='title'||t==='meta'||t==='style'||t==='comment';
   return true;
 }
 /* Render an element's opening start tag as HTML with inline, editable attribute
@@ -539,6 +544,13 @@ function startTag(n){
 }
 function renderBrick(n,zones){
   if(n.type==='doctype'){const b=h('div',{className:'brick locked'},h('div',{className:'head'},h('span',{className:'grab',title:'Drag to move'},'⠿'),h('code',{},'<!DOCTYPE html>')));b._n=n;b.dataset.tag='doctype';onBrickClick(b,n);return b;}
+  if(n.type==='comment'){
+    const ta=h('textarea',{className:'rawta',value:n.text,spellcheck:false,wrap:'off',on:{input(){ta.rows=Math.max(2,ta.value.split('\n').length);edit(()=>{n.text=ta.value;},false);}}});
+    ta.rows=Math.max(2,n.text.split('\n').length);
+    const b=h('div',{className:'brick'},h('div',{className:'head'},h('span',{className:'grab',title:'Drag to move'},'⠿'),h('code',{},'\x3C!--')),
+      h('div',{style:'padding:0 8px'},ta),h('div',{className:'foot'},'--\x3E'));
+    b.style.setProperty('--h',HUE.comment);
+    b._n=n;b.dataset.tag='comment';onBrickClick(b,n);return b;}
   if(n.type==='text'&&n.raw){
     const i=h('textarea',{className:'rawta',value:n.text,spellcheck:false,wrap:'off',on:{input(){i.rows=Math.max(3,i.value.split('\n').length);edit(()=>{n.text=i.value;},false);}}});
     i.rows=Math.max(3,n.text.split('\n').length);
@@ -583,7 +595,7 @@ function renderBlocks(){
    sits at the top so that capability is never lost. */
 function paletteMember(tag,variant,desc){
   const b=h('div',{className:'brick pb'+(tag==='text'?' textb':''),title:desc||DESC[tag]||''},
-    tag==='text'?'⠿ Text':[h('code',{},`<${tag}>`)]);
+    tag==='text'?'⠿ Text':[h('code',{},tag==='comment'?'<!-- -->':`<${tag}>`)]);
   b.dataset.tag=tag;if(variant)b.dataset.variant=variant;
   if(HUE[tag])b.style.setProperty('--h',HUE[tag]);
   b.addEventListener('click',()=>edit(()=>{
