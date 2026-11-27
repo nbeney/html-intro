@@ -93,6 +93,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 .brick.unk{--c:#fff3b0;color:#3d3400;outline:2px dashed rgba(61,52,0,.45);outline-offset:-4px}
 .brick.cmt{--c:#d3d7dc;color:#2b2f36}
 .pb.cmt{background:#d3d7dc;color:#2b2f36}
+/* Page group (a): medium grey. The comment block keeps its own light grey (.cmt above). */
+:is(.brick,.pb)[data-tag=doctype],:is(.brick,.pb)[data-tag=html],:is(.brick,.pb)[data-tag=head],:is(.brick,.pb)[data-tag=title],:is(.brick,.pb)[data-tag=meta],:is(.brick,.pb)[data-tag=link],:is(.brick,.pb)[data-tag=body]{--c:#6b7280;background:var(--c)}
+.grp[data-key=a]>.gbtn{background:#6b7280}
 .textb .x{background:var(--line);color:var(--ink);margin:0}
 .pb{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;margin:4px 0;cursor:grab;font-weight:700;font-size:13px;user-select:none}
 .pb.textb{box-shadow:none}
@@ -646,7 +649,7 @@ function buildPalette(){
     const btn=h('button',{className:'gbtn',type:'button',title:g.name},
       h('iconify-icon',{icon:g.icon}),twist);
     const grp=h('div',{className:'grp'},btn,members);
-    grp.style.setProperty('--h',g.hue);
+    grp.style.setProperty('--h',g.hue);grp.dataset.key=g.key;
     btn.addEventListener('click',()=>grp.classList.toggle('open'));
     pal.append(grp);
     srcSortable(members);
