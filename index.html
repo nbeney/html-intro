@@ -145,7 +145,7 @@ dialog#dlg div{display:flex;gap:8px}
 <body>
 <div id="menubar"><span>HTML</span>INTRO <iconify-icon icon="lucide:code-xml"></iconify-icon><small>Learn to create web content</small></div>
 <header>
-  <div id="ex"><button id="exb" title="Load an example"><iconify-icon icon="lucide:chevron-down"></iconify-icon> Examples</button><div id="exm"></div></div>
+  <div id="ex"><button id="exb" title="Load an example (Alt+Left: previous example, Alt+Right: next example)"><iconify-icon icon="lucide:chevron-down"></iconify-icon> Examples</button><div id="exm"></div></div>
   <button id="share" title="Get a shareable link"><iconify-icon icon="lucide:share-2"></iconify-icon> Share</button>
   <button id="export" title="Download your page as an .html file"><iconify-icon icon="lucide:download"></iconify-icon> Export</button>
   <span style="flex:1"></span>
@@ -725,7 +725,9 @@ document.addEventListener('keydown',e=>{
    nothing. */
 const exm=$('exm');
 const closeEx=()=>{$('ex').classList.remove('open');exm.querySelectorAll('.mi.open').forEach(m=>m.classList.remove('open'));};
+const exList=[];let exIdx=-1;
 function loadExample(x){
+  exIdx=exList.indexOf(x);
   setSource(x.code.replace(/^\n/,''));   // trim a leading newline like pywatch
   fromText();                            // re-derive model/preview/banner
   pushHistory(getSource());              // loading an example is one undo step
@@ -738,6 +740,7 @@ function buildExamples(){
     if(!Array.isArray(list)||!list.length)continue;
     const mi=h('div',{className:'mi'},h('span',{},g),h('iconify-icon',{icon:'lucide:chevron-right'}));
     const sub=h('div',{className:'sub'});
+    list.forEach(x=>exList.push(x));
     list.forEach(x=>sub.append(h('div',{className:'mi',on:{click(e){e.stopPropagation();loadExample(x);}}},x.title)));
     mi.append(sub);
     mi.addEventListener('click',e=>{e.stopPropagation();mi.classList.toggle('open');});
@@ -751,6 +754,14 @@ function buildExamples(){
     }else closeEx();
   });
   document.addEventListener('click',closeEx);
+  // Alt+Left / Alt+Right step through the examples in menu order (no wrap-around).
+  document.addEventListener('keydown',e=>{
+    if(!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!exList.length)return;
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    e.preventDefault();e.stopPropagation();
+    const next=e.key==='ArrowRight'?(exIdx<0?0:exIdx+1):(exIdx<0?exList.length-1:exIdx-1);
+    if(next>=0&&next<exList.length)loadExample(exList[next]);
+  },true);
 }
 /* ---------- Default starter page (task 10.2) ----------
    The fallback document used when neither a share hash nor a usable saved value is
