@@ -76,6 +76,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 #ed{flex:1;min-height:0}
 .CodeMirror{height:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--ink)}
 .CodeMirror-cursor{border-left-color:var(--ink)}
+.CodeMirror-gutters{background:var(--bg);border-right:1px solid var(--line)}
+.CodeMirror-linenumber{color:var(--mut)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cm-s-default .cm-attribute{color:#7cb7ff}}
 :root[data-theme="dark"] .cm-s-default .cm-attribute{color:#7cb7ff}
 #preview{flex:1;border:0;background:#fff;width:100%}
