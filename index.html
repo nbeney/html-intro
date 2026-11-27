@@ -523,6 +523,7 @@ function make(tag,variant){
   if(tag==='script'&&variant==='src')setA(n,'src','app.js');
   if(tag==='ul'||tag==='ol')n.children.push(make('li'));
   if(tag==='dl')n.children.push(make('dt'),make('dd'));
+  if(tag==='html')n.children.push(make('head'),make('body'));
   return n;
 }
 const findTag=(list,tag)=>{for(const n of list){if(n.type!=='el')continue;if(n.tag===tag)return n;const r=findTag(n.children,tag);if(r)return r;}};
