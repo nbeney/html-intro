@@ -336,11 +336,33 @@ const setA=(n,k,v)=>{const a=n.attrs.find(a=>a.n===k);if(a)a.v=v;else n.attrs.pu
    Serialised output is canonically indented like the editor view, so the needle
    matches the normalised text; hand-edited whitespace variants may miss. */
 function selectInEditor(node){
-  const needle=ser([node]).trim();
+  // Indentation-insensitive key: trimmed, non-empty lines of the node's serialisation.
+  const lines=n=>ser([n]).split('\n').map(l=>l.trim()).filter(Boolean);
+  const mine=lines(node);
+  if(!mine.length)return;
+  const key=mine.join('\n');
+  // Which occurrence is this? Count identical blocks that come before it in document order.
+  let nth=0,found=false;
+  (function walk(list){
+    for(const n of list){
+      if(found)return;
+      if(n===node){found=true;return;}
+      if(lines(n).join('\n')===key)nth++;
+      if(n.type==='el')walk(n.children);
+    }
+  })(state.model);
+  if(!found)nth=0;
+  // Match the lines in the source allowing any whitespace/indentation between them.
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp(mine.map(esc).join('\\s*'),'g');
   const src=getSource();
-  const idx=src.indexOf(needle);
+  let m,idx=-1,len=0,i=0;
+  while((m=re.exec(src))){
+    if(i++===nth){idx=m.index;len=m[0].length;break;}
+    if(m[0].length===0)re.lastIndex++;
+  }
   if(idx<0)return;                         // no match -> leave selection unchanged
-  cm.setSelection(cm.posFromIndex(idx),cm.posFromIndex(idx+needle.length));
+  cm.setSelection(cm.posFromIndex(idx),cm.posFromIndex(idx+len));
   cm.scrollIntoView(cm.getCursor('from'));
   cm.focus();
 }
