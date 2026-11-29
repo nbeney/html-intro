@@ -62,6 +62,14 @@ main{flex:1;min-height:0;padding:10px}
 .pane{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;height:100%}
 /* Pane header no longer takes a full stripe: float its controls in the top-right corner. */
 .pane>h2{position:absolute;top:3px;right:6px;z-index:2;margin:0;padding:0;font-size:0;display:flex;align-items:center;gap:6px}
+/* Guide pane: always present; shows the loaded example's instructions or a placeholder. */
+#guide{flex:1;overflow:auto;padding:4px 14px 10px;font-size:14px;line-height:1.5}
+#guide h3{margin:8px 0 4px;font-size:16px}
+#guide h4{margin:10px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+#guide p{margin:4px 0}
+#guide ol{margin:4px 0;padding-left:22px}
+#guide li{margin:3px 0}
+#guide code{font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 /* Mobile fallback stacked column (layout.js decides at load). */
 .dvx-stacked{display:flex;flex-direction:column;overflow:auto}
 .dvx-stacked .pane{min-height:420px;margin:4px 0}
@@ -201,6 +209,9 @@ dialog#dlg div{display:flex;gap:8px}
 <!-- Pane nodes live here detached; layout.js mounts each into its Dockview panel. The preview
      iframe is an overlay kept positioned over the Result pane (never reparented). -->
 <div id="panes" hidden>
+  <section class="pane" id="guidepane">
+    <div id="guide"></div>
+  </section>
   <section class="pane" id="blockpane">
     <h2><iconify-icon class="help" icon="lucide:help-circle" data-tip="Drag blocks into your page, or click a block to add it. Each coloured group holds related HTML elements."></iconify-icon> <span class="pill" id="pill">✓ matches the text</span></h2>
     <div id="banner"></div>
@@ -927,6 +938,7 @@ function importFile(handle){
 $('import').addEventListener('click',()=>importFile(async r=>{
   let t=r.text;
   if(r.zip){const f=pickFile(r.zip,'index.html',/\.html?$/i);if(!f){alert('No .html file found in this zip.');return}t=f.data}
+  setGuide('');
   setSource(t);fromText();pushHistory(getSource());
 }));
 
@@ -962,6 +974,10 @@ document.addEventListener('keydown',e=>{
    Selecting an example replaces the source and records one undo step (Req 3.4).
    Guarded so a missing/empty HTMLB_EXAMPLES leaves the button inert and throws
    nothing. */
+// Guide pane is permanent: show the example's instructions, else a placeholder.
+const GUIDE_PLACEHOLDER='<p style="opacity:.7">Pick an example from the menu to see step-by-step instructions here.</p>';
+const setGuide=g=>{$('guide').innerHTML=g||GUIDE_PLACEHOLDER;$('guide').scrollTop=0;};
+setGuide('');
 const exm=$('exm');
 const closeEx=()=>{$('ex').classList.remove('open');exm.querySelectorAll('.mi.open').forEach(m=>m.classList.remove('open'));};
 const exList=[];let exIdx=-1;
@@ -969,6 +985,7 @@ function loadExample(x){
   exIdx=exList.indexOf(x);
   setSource(x.code.replace(/^\n/,''));   // trim a leading newline like pywatch
   fromText();                            // re-derive model/preview/banner
+  setGuide(x.guide);                     // show this example's instructions
   pushHistory(getSource());              // loading an example is one undo step
   closeEx();cm.focus();
 }
@@ -1064,13 +1081,15 @@ buildPalette();
     container:$('dock'),
     storageKey:'htmlintro-layout',
     panels:[
+      {id:'guide', title:'Guide', node:$('guidepane')},
       {id:'blocks',title:'Blocks',node:$('blockpane'),onResize:()=>{if(blocksStale&&$('canvas')&&$('canvas').isConnected){blocksStale=false;renderBlocks();updateBanner();}}},
       {id:'html',  title:'HTML',  node:$('htmlpane'), onResize:()=>cm.refresh()},
       {id:'result',title:'Result',node:$('resultpane'), overlay:{el:$('preview'),slot:$('resultslot')}},
     ],
-    // Default: three side-by-side columns, Blocks | HTML | Result.
+    // Default: four side-by-side columns, Guide | Blocks | HTML | Result.
     layout:(api,add)=>{
-      add('blocks');
+      add('guide');
+      add('blocks',{referencePanel:'guide', direction:'right'});
       add('html',  {referencePanel:'blocks',direction:'right'});
       add('result',{referencePanel:'html',  direction:'right'});
     },
