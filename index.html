@@ -854,11 +854,11 @@ $('cp').addEventListener('click',async()=>{
 });
 $('cl').addEventListener('click',()=>$('dlg').close());
 /* ---------- Export (task 9.3, Req 5.1, 5.2) ----------
-   Download the current source verbatim as a single self-contained page.html. A
+   Download the current source verbatim as a single self-contained index.html. A
    temporary anchor with an object-URL is clicked then cleaned up. */
 function exportFile(){
   const blob=new Blob([getSource()],{type:'text/html'});
-  const a=h('a',{href:URL.createObjectURL(blob),download:'page.html'});
+  const a=h('a',{href:URL.createObjectURL(blob),download:'index.html'});
   document.body.append(a);a.click();a.remove();URL.revokeObjectURL(a.href);
 }
 $('export').addEventListener('click',exportFile);
