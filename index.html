@@ -54,14 +54,27 @@ header iconify-icon{font-size:16px}
 .hbtn{font:inherit;padding:2px 5px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;vertical-align:-3px}
 .hbtn iconify-icon{font-size:14px}
 .hbtn:hover{color:var(--ink)}
-main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10px;padding:10px}
-.pane{background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
-.pane>h2{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0;padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:flex-start;align-items:center;gap:8px}
+/* Dockview holds the panes; #dock fills the space the grid used to. */
+main{flex:1;min-height:0;padding:10px}
+#dock{height:100%;--dv-tabs-and-actions-container-height:22px}
+#dock .dv-tabs-and-actions-container,#dock .dv-tabs-container,#dock .dv-tab{height:22px !important;min-height:22px !important;line-height:22px}
+.dvx-tab{display:flex;align-items:center;height:100%;padding:0 10px;font:11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none}
+.pane{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;height:100%}
+/* Pane header no longer takes a full stripe: float its controls in the top-right corner. */
+.pane>h2{position:absolute;top:3px;right:6px;z-index:2;margin:0;padding:0;font-size:0;display:flex;align-items:center;gap:6px}
+/* Mobile fallback stacked column (layout.js decides at load). */
+.dvx-stacked{display:flex;flex-direction:column;overflow:auto}
+.dvx-stacked .pane{min-height:420px;margin:4px 0}
+.dvx-stacked #preview{position:static;display:block;min-height:420px;margin:4px 0;width:100%}
 .pill{margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:var(--ok)}
 /* Help control + shared tooltip (adapted from pywatch). A .help icon is a clickable
    cursor icon in a pane header; clicking it shows the single #tip popup positioned
    under the icon. #tip is fixed, dark and small. (Req 8.2, 12.2, 13.2) */
-.help{vertical-align:-3px;cursor:pointer;color:var(--mut)}
+.help{font-size:15px;vertical-align:-3px;cursor:pointer;color:var(--mut);opacity:.7}
+.help:hover{opacity:1}
+/* Restore readable size for the floated header pieces (parent h2 sets font-size:0). */
+.pane>h2 .pill,.pane>h2 #rmeta{font-size:12px}
+.pane>h2 #popout iconify-icon{font-size:15px}
 #tip{display:none;position:fixed;z-index:20;max-width:280px;background:#1f2937;color:#fff;padding:8px 10px;border-radius:6px;font:400 12px/1.4 system-ui,sans-serif;text-transform:none;letter-spacing:0;box-shadow:0 3px 10px #0004}
 .pill.warn{color:var(--warn-ink);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:0 8px}
 #banner{display:none;margin:8px;padding:8px 10px;border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);border-radius:6px;font-size:13px}
@@ -96,7 +109,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10
 .CodeMirror-linenumber{color:var(--mut)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cm-s-default .cm-attribute{color:#7cb7ff}}
 :root[data-theme="dark"] .cm-s-default .cm-attribute{color:#7cb7ff}
-#preview{flex:1;border:0;background:#fff;width:100%}
+/* Preview is an overlay iframe kept positioned over the Result slot (never reparented). */
+#preview{position:fixed;border:0;background:#fff;z-index:5;display:none}
+.frameSlot{flex:1;min-height:0}
 .brick{--c:hsl(var(--h,215) 62% 42%);background:var(--c);color:#fff;border-radius:10px;margin:6px 0;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 8px}
 .grab{cursor:grab;font-weight:700;user-select:none;touch-action:none}
@@ -179,10 +194,15 @@ dialog#dlg div{display:flex;gap:8px}
   <button id="export" title="Download your page as an .html file"><iconify-icon icon="lucide:download"></iconify-icon> Export</button>
   <button id="import" title="Load a page from an .html file or a .zip file"><iconify-icon icon="lucide:upload"></iconify-icon> Import</button>
   <span style="flex:1"></span>
+  <button id="layoutreset" title="Reset the panel layout"><iconify-icon icon="lucide:layout-grid"></iconify-icon> Reset layout</button>
 </header>
-<main>
+<main><div id="dock"></div></main>
+
+<!-- Pane nodes live here detached; layout.js mounts each into its Dockview panel. The preview
+     iframe is an overlay kept positioned over the Result pane (never reparented). -->
+<div id="panes" hidden>
   <section class="pane" id="blockpane">
-    <h2>BLOCKS <iconify-icon class="help" icon="lucide:help-circle" data-tip="Drag blocks into your page, or click a block to add it. Each coloured group holds related HTML elements."></iconify-icon> <span class="pill" id="pill">✓ matches the text</span></h2>
+    <h2><iconify-icon class="help" icon="lucide:help-circle" data-tip="Drag blocks into your page, or click a block to add it. Each coloured group holds related HTML elements."></iconify-icon> <span class="pill" id="pill">✓ matches the text</span></h2>
     <div id="banner"></div>
     <div class="work">
       <div class="pal"><h3>Drag me ➜</h3><div id="pal"></div><div class="trash" id="trash">🗑 Delete</div></div>
@@ -192,15 +212,16 @@ dialog#dlg div{display:flex;gap:8px}
       </div>
     </div>
   </section>
-  <section class="pane">
-    <h2>HTML <iconify-icon class="help" icon="lucide:help-circle" data-tip="This is your page's HTML code. Type here or use the blocks — they stay in sync. Ctrl-/ comments a line; Tab and Shift-Tab indent."></iconify-icon></h2>
+  <section class="pane" id="htmlpane">
+    <h2><iconify-icon class="help" icon="lucide:help-circle" data-tip="This is your page's HTML code. Type here or use the blocks — they stay in sync. Ctrl-/ comments a line; Tab and Shift-Tab indent."></iconify-icon></h2>
     <div id="ed"></div>
   </section>
-  <section class="pane">
-    <h2>RESULT <iconify-icon class="help" icon="lucide:help-circle" data-tip="A live preview of your page. It updates as you edit."></iconify-icon> <span id="rmeta" title=""><img id="rfav" alt="" hidden><span id="rtitle" class="rtitle"></span></span> <button id="popout" class="hbtn" title="Open in a new tab"><iconify-icon icon="lucide:external-link"></iconify-icon></button></h2>
-    <iframe id="preview" sandbox="allow-scripts" title="Preview"></iframe>
+  <section class="pane" id="resultpane">
+    <h2><iconify-icon class="help" icon="lucide:help-circle" data-tip="A live preview of your page. It updates as you edit."></iconify-icon> <span id="rmeta" title=""><img id="rfav" alt="" hidden><span id="rtitle" class="rtitle"></span></span> <button id="popout" class="hbtn" title="Open in a new tab"><iconify-icon icon="lucide:external-link"></iconify-icon></button></h2>
+    <div class="frameSlot" id="resultslot"></div>
   </section>
-</main>
+</div>
+<iframe id="preview" sandbox="allow-scripts" title="Preview"></iframe>
 <footer>© Nicolas Beney. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 ↗</a></footer>
 <!-- Shared help tooltip: a single popup positioned under the clicked .help icon. -->
 <div id="tip"></div>
@@ -222,6 +243,9 @@ dialog#dlg div{display:flex;gap:8px}
 <!-- Examples data: defines window.HTMLB_EXAMPLES; loaded before the main script
      so the Examples menu (task 8.2) can build itself from it (Req 3.2, 3.3). -->
 <script src="examples.js"></script>
+<!-- Dockview (vanilla UMD; injects its own CSS) + the shared layout helper. -->
+<script src="https://cdn.jsdelivr.net/npm/dockview-core@8.10.0/dist/dockview-core.min.js"></script>
+<script src="layout.js"></script>
 <script>
 const VOID=new Set(['area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr']);
 /* ---------- palette data model: ordered GROUPS (Phase 1: a,b,c,e,f,g,h,i — no group d) ----------
@@ -571,6 +595,9 @@ function pushHistoryDebounced(){
 
 /* ---------- sync ---------- */
 let timer,popup=null;
+// Set when renderBlocks() is skipped because the Blocks pane is hidden; triggers a rebuild
+// when the pane is shown again (see the Dockview layout config below).
+let blocksStale=false;
 /* RESULT-header meta (task 9.4, Req 13.4). previewMeta(S) does a READ-ONLY parse of
    the current source with DOMParser (never touches the authoritative parse()/ser()
    pipeline) and pulls the page <title> text and the favicon href. updateResultMeta()
@@ -603,8 +630,10 @@ function updatePreview(){
   },120);
 }
 function updateBanner(){
-  const bad=state.issues.length>0,b=$('banner'),pill=$('pill');
-  $('blockpane').classList.toggle('lossy',bad);
+  const bad=state.issues.length>0,b=$('banner'),pill=$('pill'),bp=$('blockpane');
+  // Blocks pane hidden (its chrome is detached): skip the banner/pill update this time.
+  if(!b||!pill||!bp){blocksStale=true;return;}
+  bp.classList.toggle('lossy',bad);
   pill.className='pill'+(bad?' warn':'');
   pill.textContent=bad?'⚠ text not fully shown':'✓ matches the text';
   b.style.display=bad?'block':'none';
@@ -737,7 +766,11 @@ function sortable(el,extra){
   new Sortable(el,Object.assign({animation:150,ghostClass:'ghost',fallbackOnBody:true,swapThreshold:.65,onMove:trashOver,onEnd:dragEnd},extra));
 }
 function renderBlocks(){
-  const box=$('canvas'),y=box.scrollTop,zones=[box];
+  const box=$('canvas');
+  // When the Blocks pane is a hidden tab, its DOM is detached; skip rendering now and
+  // mark it stale so it rebuilds when the pane becomes visible again.
+  if(!box||!box.isConnected){blocksStale=true;return;}
+  const y=box.scrollTop,zones=[box];
   box.innerHTML='';box.dataset.z='root';
   state.model.forEach(n=>box.append(renderBrick(n,zones)));
   zones.forEach(z=>sortable(z,{group:{name:'z',put:(to,from,el)=>canPut(to.el,el)},draggable:'.brick',
@@ -1016,6 +1049,33 @@ buildPalette();
   fromText();                          // re-derive model/preview/banner
   pushHistory(getSource());            // seed history with the initial snapshot
   booted=true;                         // enable auto-save now the first source is set
+})();
+
+/* ---------- Dockview pane layout (draggable, reorderable, resizable; auto-saved) ---------- */
+/* The pane <section>s built above are mounted into Dockview panels. The preview iframe is an
+   overlay kept positioned over the Result pane's slot so it is never reparented (which would
+   reload it). CodeMirror is refreshed when its panel resizes. Layout persists in localStorage;
+   "Reset layout" rebuilds the default arrangement. */
+(function(){
+  const darkMode=matchMedia('(prefers-color-scheme:dark)').matches;
+  const forced=document.documentElement.getAttribute('data-theme');
+  $('dock').className='dockview-theme-'+((forced==='dark'||(forced!=='light'&&darkMode))?'dark':'light');
+  const LX=createLayout({
+    container:$('dock'),
+    storageKey:'htmlintro-layout',
+    panels:[
+      {id:'blocks',title:'Blocks',node:$('blockpane'),onResize:()=>{if(blocksStale&&$('canvas')&&$('canvas').isConnected){blocksStale=false;renderBlocks();updateBanner();}}},
+      {id:'html',  title:'HTML',  node:$('htmlpane'), onResize:()=>cm.refresh()},
+      {id:'result',title:'Result',node:$('resultpane'), overlay:{el:$('preview'),slot:$('resultslot')}},
+    ],
+    // Default: three side-by-side columns, Blocks | HTML | Result.
+    layout:(api,add)=>{
+      add('blocks');
+      add('html',  {referencePanel:'blocks',direction:'right'});
+      add('result',{referencePanel:'html',  direction:'right'});
+    },
+  });
+  $('layoutreset').addEventListener('click',()=>LX.reset());
 })();
 </script>
 </body>
