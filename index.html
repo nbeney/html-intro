@@ -981,11 +981,14 @@ setGuide('');
 const exm=$('exm');
 const closeEx=()=>{$('ex').classList.remove('open');exm.querySelectorAll('.mi.open').forEach(m=>m.classList.remove('open'));};
 const exList=[];let exIdx=-1;
+// Example strings may be written with the content on its own lines (a newline right after
+// the opening backtick and before the closing one); trim those edge newlines.
+const trimEOL=s=>typeof s==='string'?s.replace(/^\r?\n/,'').replace(/\r?\n[ \t]*$/,''):'';
 function loadExample(x){
   exIdx=exList.indexOf(x);
-  setSource(x.code.replace(/^\n/,''));   // trim a leading newline like pywatch
+  setSource(trimEOL(x.code));            // content written on its own lines
   fromText();                            // re-derive model/preview/banner
-  setGuide(x.guide);                     // show this example's instructions
+  setGuide(trimEOL(x.guide));            // show this example's instructions
   pushHistory(getSource());              // loading an example is one undo step
   closeEx();cm.focus();
 }
