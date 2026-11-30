@@ -1,9 +1,9 @@
-/* HTML Blocks examples: window.HTMLB_EXAMPLES = { 'Group': [ {title, code}, ... ], ... }
-   The Examples menu builds itself from this object (one sub-menu per group).
+/* HTML Blocks lessons: window.HTMLB_LESSONS = { 'Group': [ {title, code}, ... ], ... }
+   The Lessons menu builds itself from this object (one sub-menu per group).
    Each `code` is a complete, well-indented HTML document (4-space indent,
    double-quoted attributes, no inline style attributes) that round-trips
    cleanly through the parse/serialise pipeline. */
-window.HTMLB_EXAMPLES = {
+window.HTMLB_LESSONS = {
   'Basics': [
     {
       title: 'Hello page',
