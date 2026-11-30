@@ -977,7 +977,10 @@ document.addEventListener('keydown',e=>{
    nothing. */
 // Guide pane is permanent: show the example's instructions, else a placeholder.
 const GUIDE_PLACEHOLDER='<p style="opacity:.7">Pick an example from the menu to see step-by-step instructions here.</p>';
-const setGuide=g=>{$('guide').innerHTML=g||GUIDE_PLACEHOLDER;$('guide').scrollTop=0;};
+// Keep a reference: when the Guide pane is a hidden Dockview tab its DOM is detached, so a
+// getElementById lookup at call time would return null.
+const guideEl=$('guide');
+const setGuide=g=>{guideEl.innerHTML=g||GUIDE_PLACEHOLDER;guideEl.scrollTop=0;};
 setGuide('');
 const exm=$('exm');
 const closeEx=()=>{$('ex').classList.remove('open');exm.querySelectorAll('.mi.open').forEach(m=>m.classList.remove('open'));};
