@@ -1,35 +1,14 @@
-/* HTML Intro lessons: window.HTMLB_LESSONS = { 'Group': [ {title, guide, code}, ... ], ... }
-   The Lessons menu builds itself from this object (one sub-menu per group).
-   guide: HTML shown in the Guide pane.
-   code:  a complete HTML document written in the playground's own format (4-space
-          indent, one element per line, double-quoted attributes, no style attributes),
-          so it round-trips through the Blocks pane without being rewritten. */
-
-// Guide-only diagram: elements nest like Russian dolls (inline styles are fine here,
-// this is the Guide pane, not lesson code).
-const DOLLS = `
-<div style="max-width:380px;margin:10px auto;font:12px ui-monospace,Menlo,Consolas,monospace;color:#222;">
-  <div style="background:#fde2b3;border:2px solid #c98a1b;border-radius:12px;padding:8px;">&lt;html&gt;
-    <div style="display:flex;gap:6px;margin-top:6px;">
-      <div style="flex:1;background:#d7ecff;border:2px solid #4a90d9;border-radius:10px;padding:6px;">&lt;head&gt;
-        <div style="background:#fff;border:1px solid #4a90d9;border-radius:6px;padding:4px;margin-top:4px;">&lt;title&gt;</div>
-      </div>
-      <div style="flex:2;background:#dff5d8;border:2px solid #4caf50;border-radius:10px;padding:6px;">&lt;body&gt;
-        <div style="background:#fff;border:1px solid #4caf50;border-radius:6px;padding:4px;margin-top:4px;">&lt;h1&gt;</div>
-        <div style="background:#fff;border:1px solid #4caf50;border-radius:6px;padding:4px;margin-top:4px;">&lt;ul&gt;
-          <div style="display:flex;gap:4px;margin-top:4px;">
-            <div style="flex:1;background:#fff3c4;border:1px solid #c9a400;border-radius:5px;padding:3px;">&lt;li&gt;</div>
-            <div style="flex:1;background:#fff3c4;border:1px solid #c9a400;border-radius:5px;padding:3px;">&lt;li&gt;</div>
-            <div style="flex:1;background:#fff3c4;border:1px solid #c9a400;border-radius:5px;padding:3px;">&lt;li&gt;</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+// Shared guide snippet: "Russian dolls" diagram built with inline styles (no external image needed)
+const NEST_DIAGRAM = `
+<div style="max-width:340px;margin:12px auto;font:13px monospace;color:#222;">
+  <div style="background:#fde2c8;border:2px solid #444;padding:8px;border-radius:6px;">&lt;html&gt;
+    <div style="background:#fff3b0;border:2px solid #444;padding:8px;margin-top:6px;border-radius:6px;">&lt;body&gt;
+      <div style="background:#c8e6c9;border:2px solid #444;padding:8px;margin-top:6px;border-radius:6px;">&lt;p&gt;
+        <div style="background:#bbdefb;border:2px solid #444;padding:8px;margin-top:6px;border-radius:6px;">&lt;strong&gt; Hello! &lt;/strong&gt;</div>
+      &lt;/p&gt;</div>
+    &lt;/body&gt;</div>
+  &lt;/html&gt;</div>
 </div>`;
-
-// Free sample media (CC0, from MDN's examples) and photos (Lorem Picsum).
-const MEDIA = 'https://interactive-examples.mdn.mozilla.net/media';
 
 window.HTMLB_LESSONS = {
 
@@ -40,229 +19,166 @@ window.HTMLB_LESSONS = {
     {
       title: 'Welcome to HTML Intro',
       guide: `
-<h3>Welcome to HTML Intro! 👋</h3>
-<p>Every web page you have ever visited is made of <b>HTML</b> (HyperText Markup Language). HTML describes <i>what</i> is on a page: headings, paragraphs, lists, links, pictures, videos, forms...</p>
-<p>HTML Intro is all about <b>structure, content and information</b>: putting the right things in the right place, with the right meaning. Making a page <i>look</i> good (colors, fonts, spacing, layout, animations) is the job of <b>CSS</b>, and it has its own playground: <a href="https://css.icantech.org" target="_blank" rel="noopener">CSS Intro 🎨</a>. Build the house here, decorate it there!</p>
-<h4>Your playground 🛝</h4>
+<h3>Welcome! 👋</h3>
+<p><b>HTML</b> (HyperText Markup Language) is the language that gives every web page its <b>structure and meaning</b>: this is a heading, this is a paragraph, this is a link, this is an image. Every website you've ever visited is built on it.</p>
+<p>HTML is <i>not</i> a programming language. It doesn't calculate or make decisions. It <b>describes content</b>, and the browser turns that description into a page.</p>
+<h4>How this playground works</h4>
 <ul>
-<li>📖 <b>Guide</b>: this pane. Explanations, things to try, and challenges.</li>
-<li>🧱 <b>Blocks</b>: a visual picture of your HTML. Each coloured block is an element. Drag new blocks in from the palette, move them around, or drop them on the bin to delete them.</li>
-<li>⌨️ <b>HTML</b>: the real thing! This is the code that web pages are actually made of. Blocks and HTML always stay in sync: change one and the other follows.</li>
-<li>👀 <b>Result</b>: a live view of your page, just like a browser shows it. It updates as you type ⚡</li>
+<li><b>GUIDE:</b> the lesson you're reading.</li>
+<li><b>BLOCKS:</b> your page drawn as visual blocks. You can drag, drop and edit them.</li>
+<li><b>HTML:</b> the same page as text. Blocks and HTML are always in sync: change one and the other follows. ✨</li>
+<li><b>RESULT:</b> what a browser actually shows.</li>
 </ul>
-<p>Use the <b>Lessons</b> menu, or the ◀ ▶ buttons next to it, to move between lessons. Your work is saved automatically in this browser.</p>
 <h4>Try it</h4>
 <ol>
-<li>In the HTML pane, change "Hello, web!" to your own greeting. Watch the Result change.</li>
-<li>Find the same heading in the Blocks pane and change its text there. The HTML follows!</li>
-<li>Click a block: its code lights up in the HTML pane.</li>
+<li>In the HTML pane, change "Hello, world!" to your own words. Watch the Result and the Blocks change.</li>
+<li>Look at the Blocks pane and find the block for the paragraph.</li>
 </ol>
+<h4>🎨 About the looks</h4>
+<p>Pages here look plain, and that's on purpose: HTML is about <i>structure</i>. Colors, fonts and layout are the job of <b>CSS</b>. When you're ready, visit our sister site <b>CSS Intro</b> at <a href="https://css.icantech.org" target="_blank" rel="noopener">css.icantech.org</a>.</p>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Add a new paragraph by typing <code>&lt;p&gt;I am learning HTML!&lt;/p&gt;</code> in the HTML pane.</li>
-<li>Add another paragraph by dragging a <code>p</code> block from the palette's Text group.</li>
+<li>Replace the heading text with your name.</li>
+<li>Add a second paragraph below the first.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Hello, web!</title>
-    </head>
-    <body>
-        <h1>Hello, web! 🌍</h1>
-        <p>This page is made of HTML.</p>
-        <p>Soon, pages like this will be made by you!</p>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>My first page</title>
+</head>
+<body>
+    <h1>Hello, world!</h1>
+    <p>This is my very first web page.</p>
+</body>
 </html>
 `
     },
     {
-      title: 'Tags and elements',
+      title: 'Elements and tags',
       guide: `
-<h3>Tags and elements 🏷️</h3>
-<p>HTML is written with <b>tags</b>: words inside angle brackets. Most tags come in pairs:</p>
+<h3>Elements: the building bricks 🧱</h3>
+<p>An HTML page is made of <b>elements</b>. Most elements have an <b>opening tag</b>, some <b>content</b>, and a <b>closing tag</b>:</p>
+<pre><code>&lt;p&gt;Hello there!&lt;/p&gt;</code></pre>
 <ul>
-<li>an <b>opening tag</b>: <code>&lt;p&gt;</code></li>
-<li>some <b>content</b>: <code>Hello!</code></li>
-<li>a <b>closing tag</b>, with a slash: <code>&lt;/p&gt;</code></li>
+<li><code>&lt;p&gt;</code> is the <b>opening tag</b>. The name says what kind of element it is (<code>p</code> = paragraph).</li>
+<li><code>Hello there!</code> is the <b>content</b>.</li>
+<li><code>&lt;/p&gt;</code> is the <b>closing tag</b>, the same name with a slash.</li>
 </ul>
-<p>All three together make an <b>element</b>: <code>&lt;p&gt;Hello!&lt;/p&gt;</code> is a paragraph element.</p>
-<p>Tags tell the browser what something <i>is</i>: a heading, a paragraph, a list. The browser then shows it sensibly: headings big and bold, paragraphs with a gap between them.</p>
-<h4>Empty elements</h4>
-<p>A few elements have no content, so they have no closing tag: <code>&lt;br&gt;</code> (line break), <code>&lt;hr&gt;</code> (dividing line) and <code>&lt;img&gt;</code> (picture). They are called <b>void</b> elements.</p>
-<p>🐛 Forgetting a closing tag is the classic HTML bug. Don't worry: the Blocks pane warns you when something isn't closed.</p>
+<p>The browser reads the tags and decides how to show the content. It never shows the tags themselves.</p>
+<h4>Some elements you'll use all the time</h4>
+<ul>
+<li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>: headings (<code>h1</code> is the most important)</li>
+<li><code>&lt;p&gt;</code>: paragraph</li>
+<li><code>&lt;strong&gt;</code>: important text (usually bold)</li>
+<li><code>&lt;em&gt;</code>: emphasized text (usually italic)</li>
+</ul>
 <h4>Try it</h4>
 <ol>
-<li>Delete the <code>&lt;/p&gt;</code> at the end of the first paragraph. Read the warning, then put it back.</li>
-<li>Change the <code>&lt;h2&gt;</code> into an <code>&lt;h3&gt;</code>. Remember to change <i>both</i> tags!</li>
-<li>Add another <code>&lt;hr&gt;</code> between two paragraphs.</li>
+<li>Change <code>h1</code> to <code>h2</code> in <b>both</b> the opening and closing tags. The heading gets smaller.</li>
+<li>Delete a closing tag. What happens in the Result? (Put it back!)</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Write a new heading and paragraph about your favourite food.</li>
-<li>How many void elements can you spot in the code?</li>
+<li>Add a new paragraph about your favourite food.</li>
+<li>Wrap a word of it in <code>&lt;strong&gt;</code> tags.</li>
+<li>Try all six heading levels, <code>h1</code> to <code>h6</code>. What do you notice?</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Tags and elements</title>
-    </head>
-    <body>
-        <h1>Tags and elements</h1>
-        <p>This sentence is wrapped in a paragraph element.</p>
-        <h2>A smaller heading</h2>
-        <p>Here comes a dividing line:</p>
-        <hr>
-        <p>
-            Roses are red,
-            <br>
-            violets are blue.
-        </p>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Elements and tags</title>
+</head>
+<body>
+    <h1>Meet the elements</h1>
+    <p>A paragraph is the most common element on the web.</p>
+    <p>You can make a word <strong>important</strong> or <em>emphasized</em>.</p>
+</body>
 </html>
 `
     },
     {
       title: 'Russian dolls: nesting',
       guide: `
-<h3>Elements inside elements 🪆</h3>
-<p>Elements can hold other elements, like <b>Russian dolls</b> that open to reveal a smaller doll inside. HTML dolls are even better: one doll can hold <b>several</b> dolls side by side!</p>
-${DOLLS}
-<ul>
-<li>The <b>parent</b> is the doll that holds others. Here, <code>&lt;ul&gt;</code> is the parent of the <code>&lt;li&gt;</code> items.</li>
-<li>The <b>children</b> are the dolls directly inside it.</li>
-<li><b>Siblings</b> share the same parent, like the three <code>&lt;li&gt;</code> items.</li>
-</ul>
-<p>Every page is one big family tree, with <code>&lt;html&gt;</code> as the biggest doll of all.</p>
-<h4>The golden rule ✨</h4>
-<p>Close the dolls in reverse order: the last one opened is the first one closed.</p>
-<ul>
-<li>✅ <code>&lt;p&gt;&lt;strong&gt;Hi&lt;/strong&gt;&lt;/p&gt;</code></li>
-<li>❌ <code>&lt;p&gt;&lt;strong&gt;Hi&lt;/p&gt;&lt;/strong&gt;</code></li>
-</ul>
-<p>You can see the nesting twice: in the Blocks pane children sit <i>inside</i> their parent's block, and in the HTML pane each level is indented by 4 more spaces.</p>
+<h3>Elements live inside elements 🪆</h3>
+<p>Elements can contain <b>other elements</b>, like Russian nesting dolls. The inner element must be completely closed before the outer one closes:</p>
+${NEST_DIAGRAM}
+<pre><code>&lt;p&gt;Hello, &lt;strong&gt;friend&lt;/strong&gt;!&lt;/p&gt;</code></pre>
+<p>Here the <code>&lt;strong&gt;</code> is a <b>child</b> of the <code>&lt;p&gt;</code>, and the <code>&lt;p&gt;</code> is its <b>parent</b>. Elements with the same parent are <b>siblings</b>. The whole structure is a <b>tree</b>.</p>
+<h4>⚠️ The golden rule</h4>
+<p>Close things in the reverse order you opened them. This is wrong:</p>
+<pre><code>&lt;p&gt;&lt;strong&gt;Oops&lt;/p&gt;&lt;/strong&gt;</code></pre>
+<p>The Blocks pane is perfect for seeing this: each element is a block, and children sit <i>inside</i> their parent block.</p>
 <h4>Try it</h4>
 <ol>
-<li>In the Blocks pane, find the <code>ul</code> block and its three <code>li</code> children.</li>
-<li>Drag one <code>li</code> to the top of the list. The HTML changes too.</li>
-<li>Add a fourth toy to the list.</li>
+<li>In the Blocks pane, drag a block into another block and see how the HTML changes.</li>
+<li>In the HTML pane, wrap the word "dolls" in an <code>&lt;em&gt;</code> and find it in the Blocks.</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>How many children does <code>&lt;body&gt;</code> have?</li>
-<li>Which elements are siblings of the <code>&lt;h1&gt;</code>?</li>
-<li>Drag an <code>li</code> out of the list and drop it straight into the body. What happens in the Result?</li>
+<li>Put an <code>&lt;em&gt;</code> inside a <code>&lt;strong&gt;</code> inside a <code>&lt;p&gt;</code>: a three-level doll!</li>
+<li>Can you spot the parent, the children and the siblings of the <code>&lt;h1&gt;</code>? (Hint: its parent is <code>&lt;body&gt;</code>.)</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>My toy box</title>
-    </head>
-    <body>
-        <h1>My toy box 🧸</h1>
-        <p>Inside my toy box there are:</p>
-        <ul>
-            <li>Russian dolls 🪆</li>
-            <li>A yo-yo</li>
-            <li>A bag of marbles</li>
-        </ul>
-        <p>
-            The dolls are my
-            <strong>favourite</strong>
-            toy of all.
-        </p>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Nesting</title>
+</head>
+<body>
+    <h1>Russian dolls</h1>
+    <p>HTML elements are like <strong>nesting dolls</strong>.</p>
+    <p>Each one can hold <em>other elements</em> inside.</p>
+</body>
 </html>
 `
     },
     {
       title: 'The page skeleton',
       guide: `
-<h3>The skeleton of every page 🦴</h3>
-<p>Every HTML page is built on the same skeleton:</p>
+<h3>Every page has the same bones 🦴</h3>
+<p>Look at the HTML. Every proper page follows this skeleton:</p>
 <ul>
-<li><code>&lt;!DOCTYPE html&gt;</code>: "this is a modern HTML page". Always the very first line.</li>
-<li><code>&lt;html lang="en"&gt;</code>: the biggest doll, holding everything. <code>lang</code> says which language the page is in, which helps screen readers and translation tools.</li>
-<li><code>&lt;head&gt;</code>: information <i>about</i> the page. It isn't shown on the page itself.</li>
-<li><code>&lt;meta charset="utf-8"&gt;</code>: makes accents and emojis display correctly 😀</li>
-<li><code>&lt;title&gt;</code>: the name shown in the browser tab. Look at the top of the Result pane!</li>
-<li><code>&lt;body&gt;</code>: everything you can see.</li>
+<li><code>&lt;!DOCTYPE html&gt;</code>: tells the browser "this is modern HTML". It isn't an element.</li>
+<li><code>&lt;html lang="en"&gt;</code>: the root element that contains everything. <code>lang</code> declares the page language, which helps screen readers and translators.</li>
+<li><code>&lt;head&gt;</code>: information <i>about</i> the page. Nothing in it appears in the page itself.
+  <ul>
+  <li><code>&lt;meta charset="utf-8"&gt;</code>: lets the page show accents, emojis and other alphabets correctly.</li>
+  <li><code>&lt;title&gt;</code>: the text on the browser tab, and in search results.</li>
+  </ul></li>
+<li><code>&lt;body&gt;</code>: everything the visitor sees.</li>
 </ul>
-<p>Think of a theatre 🎭: the <b>body</b> is the stage the audience watches, and the <b>head</b> is backstage, where the important settings live.</p>
+<p>Notice <code>&lt;meta&gt;</code> has no closing tag and no content. It's a <b>void element</b>. Others you'll meet: <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;input&gt;</code>.</p>
 <h4>Try it</h4>
 <ol>
-<li>Change the text of <code>&lt;title&gt;</code> and watch the top of the Result pane.</li>
-<li>Change <code>lang="en"</code> to <code>lang="fr"</code>. Nothing changes on screen, but a screen reader would now speak French!</li>
+<li>Change the <code>&lt;title&gt;</code>. Where would you see it in a real browser? (The tab!)</li>
+<li>Move the <code>&lt;h1&gt;</code> out of <code>&lt;body&gt;</code> using the Blocks pane. What does the Blocks pane tell you?</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Delete everything in the HTML pane and write the skeleton from memory.</li>
-<li>Shortcut: in an empty HTML pane, type <code>!</code> and press Tab. Magic! ✨</li>
+<li>Change <code>lang="en"</code> to another language code like <code>fr</code> or <code>pt</code>.</li>
+<li>Add a <code>&lt;meta name="description" content="..."&gt;</code> in the head: search engines may show it under the page title.</li>
+<li>Add an emoji to the title: <code>&lt;title&gt;🐱 Cat Club&lt;/title&gt;</code>.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>My first page</title>
-    </head>
-    <body>
-        <h1>The stage 🎭</h1>
-        <p>Everything inside the body is shown on the page.</p>
-        <p>The head is backstage: you can't see it, but it matters.</p>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Comments: secret notes',
-      guide: `
-<h3>Comments: notes to yourself 🤫</h3>
-<p>Anything between <code>&lt;!--</code> and <code>--&gt;</code> is a <b>comment</b>. The browser ignores it completely.</p>
-<p>Comments are handy to:</p>
-<ul>
-<li>explain what a part of the page is for,</li>
-<li>leave a reminder ("TODO: add photos"),</li>
-<li>switch some code off for a while, without deleting it.</li>
-</ul>
-<p>⌨️ Shortcut: in the HTML pane, press <b>Ctrl+/</b> (<b>Cmd+/</b> on a Mac) to turn the current line into a comment, and again to turn it back.</p>
-<p>⚠️ Comments are not truly secret: anyone can look at a page's code in their browser. Never put passwords in them!</p>
-<h4>Try it</h4>
-<ol>
-<li>Find the paragraph hiding in a comment. Delete the <code>&lt;!--</code> and <code>--&gt;</code> around it to bring it back.</li>
-<li>Put the cursor on the <code>&lt;h2&gt;</code> line and press Ctrl+/ (or Cmd+/).</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a comment above each part of the page saying what it is.</li>
-<li>Do the TODO: add the section about pets!</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Comments</title>
-    </head>
-    <body>
-        <!-- The main title of the page -->
-        <h1>Comments</h1>
-        <p>Comments never show up in the Result pane.</p>
-        <!-- <p>Surprise! I was hiding in a comment.</p> -->
-        <!-- TODO: add a section about my pets -->
-        <h2>My hobbies</h2>
-        <p>Drawing, football and building web pages.</p>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Cat Club</title>
+</head>
+<body>
+    <h1>Welcome to Cat Club 🐱</h1>
+    <p>Only cat lovers allowed.</p>
+</body>
 </html>
 `
     }
@@ -271,1511 +187,1375 @@ ${DOLLS}
   /* ======================================================================
      2. TEXT
      ====================================================================== */
-  '✍️ Text': [
+  '📝 Working with text': [
     {
-      title: 'Headings',
+      title: 'Headings and paragraphs',
       guide: `
-<h3>Headings: the signposts of a page 🪧</h3>
-<p>HTML has six levels of heading, from <code>&lt;h1&gt;</code> (most important) down to <code>&lt;h6&gt;</code> (least important).</p>
-<p>Headings are not just "big bold text". They give a page its <b>outline</b>, like the chapters and sections of a book:</p>
+<h3>Headings and paragraphs</h3>
+<p>Good pages are like good books: they have a title, chapters, and sub-chapters.</p>
 <ul>
-<li>One <code>&lt;h1&gt;</code> per page: the main title.</li>
-<li><code>&lt;h2&gt;</code> for the big sections, <code>&lt;h3&gt;</code> for the parts inside them, and so on.</li>
-<li>Don't skip levels (an <code>&lt;h4&gt;</code> straight after an <code>&lt;h2&gt;</code>).</li>
+<li><code>&lt;h1&gt;</code>: the main title. Use <b>one per page</b>.</li>
+<li><code>&lt;h2&gt;</code>: major sections. <code>&lt;h3&gt;</code>: sub-sections, and so on down to <code>&lt;h6&gt;</code>.</li>
+<li><code>&lt;p&gt;</code>: a paragraph of text.</li>
 </ul>
-<p>♿ People using screen readers often jump from heading to heading to find their way around. Search engines read the outline too.</p>
-<p>💡 Pick a heading for its <b>importance</b>, never for its size. Size is a job for CSS!</p>
+<p>⚠️ Choose headings for their <b>meaning</b>, not their size. Don't use <code>&lt;h3&gt;</code> just because it looks right: size is CSS's job. Screen readers and search engines use headings as a table of contents, so don't skip levels (<code>h2</code> to <code>h4</code>).</p>
+<h4>Whitespace trick</h4>
+<p>HTML squashes extra spaces and line breaks into one space. Pressing Enter 10 times in a paragraph does nothing! To start a new paragraph, you need a new <code>&lt;p&gt;</code>.</p>
 <h4>Try it</h4>
 <ol>
-<li>Add an <code>&lt;h3&gt;</code> called "Lunch" under the Tuesday heading.</li>
-<li>Add a Wednesday section with its own <code>&lt;h2&gt;</code> and paragraph.</li>
+<li>Add many spaces and blank lines inside a paragraph in the HTML pane. The result ignores them.</li>
+<li>Add an <code>&lt;h3&gt;</code> under "Habitat" called "Where they live".</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Add one heading of each level, <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>, at the bottom. Compare their sizes.</li>
-<li>Then remove them again: this page should only have one <code>&lt;h1&gt;</code>!</li>
+<li>Write a short page about your favourite animal with one <code>h1</code>, three <code>h2</code> sections and a paragraph under each.</li>
+<li>Check the outline in Blocks: does it look like a table of contents?</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>School week</title>
-    </head>
-    <body>
-        <h1>My school week 🎒</h1>
-        <h2>Monday</h2>
-        <p>Maths, then a science experiment with volcanoes.</p>
-        <h3>After school</h3>
-        <p>Football practice.</p>
-        <h2>Tuesday</h2>
-        <p>Art and music. My favourite day!</p>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Penguins</title>
+</head>
+<body>
+    <h1>All about penguins</h1>
+    <p>Penguins are birds that cannot fly, but they are superb swimmers.</p>
+
+    <h2>Habitat</h2>
+    <p>Most penguins live in the Southern Hemisphere.</p>
+
+    <h2>Diet</h2>
+    <p>They eat fish, squid and krill.</p>
+</body>
 </html>
 `
     },
     {
-      title: 'Paragraphs and line breaks',
+      title: 'Emphasis and line breaks',
       guide: `
-<h3>Paragraphs and line breaks 📄</h3>
-<p>A <code>&lt;p&gt;</code> holds a paragraph: a block of text with a little space above and below.</p>
-<h4>Spaces get squashed!</h4>
-<p>Here is a surprise: the browser ignores extra spaces and line breaks in your code. Ten spaces show as one, and pressing Enter in the HTML pane does <i>not</i> start a new line on the page.</p>
-<p>So how do you control lines?</p>
+<h3>Giving words a role 🎭</h3>
+<p>Some elements work inside a paragraph, on just a few words. They're called <b>inline</b> elements:</p>
 <ul>
-<li>New paragraph: a new <code>&lt;p&gt;</code>.</li>
-<li>New line inside the same paragraph (poems, addresses): <code>&lt;br&gt;</code>.</li>
-<li>A change of topic: <code>&lt;hr&gt;</code> draws a dividing line.</li>
+<li><code>&lt;strong&gt;</code>: <b>strong importance</b> (shown bold)</li>
+<li><code>&lt;em&gt;</code>: <i>stress emphasis</i>, like the word you'd lean on when speaking (shown italic)</li>
+<li><code>&lt;mark&gt;</code>: <mark>highlighted</mark> text, like a marker pen</li>
+<li><code>&lt;sub&gt;</code> and <code>&lt;sup&gt;</code>: H<sub>2</sub>O and E = mc<sup>2</sup></li>
+<li><code>&lt;del&gt;</code> and <code>&lt;ins&gt;</code>: <del>removed</del> and <ins>inserted</ins> text</li>
 </ul>
-<p>💡 Don't use lots of <code>&lt;br&gt;</code> to make space between paragraphs. Spacing is for CSS.</p>
+<p>They look like bold or italic, but the point is <i>meaning</i>. Screen readers can change their voice for <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code>.</p>
+<h4>Breaks and lines</h4>
+<ul>
+<li><code>&lt;br&gt;</code>: a line break within a paragraph (good for poems and addresses).</li>
+<li><code>&lt;hr&gt;</code>: a horizontal line, a "theme break" between topics.</li>
+</ul>
+<p>Both are <b>void elements</b>: no closing tag.</p>
 <h4>Try it</h4>
 <ol>
-<li>Look at the poem: each line ends with a <code>&lt;br&gt;</code>. Remove one and see what happens.</li>
-<li>Add the postcode to the address with another <code>&lt;br&gt;</code>.</li>
+<li>Add a <code>&lt;mark&gt;</code> around "Friday".</li>
+<li>Add another line to the poem using <code>&lt;br&gt;</code>.</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Write your own four-line poem using <code>&lt;br&gt;</code>.</li>
-<li>Put an <code>&lt;hr&gt;</code> between the poem and the address.</li>
+<li>Write the chemical formula for carbon dioxide (CO<sub>2</sub>).</li>
+<li>Write a sale: <code>&lt;del&gt;$20&lt;/del&gt; $12</code>.</li>
+<li>Write a sentence where <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> are both used, and explain to a friend why.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Poems and addresses</title>
-    </head>
-    <body>
-        <h1>The cat's poem 🐱</h1>
-        <p>
-            I sleep all day,
-            <br>
-            I play all night,
-            <br>
-            I knock things over,
-            <br>
-            out of spite.
-        </p>
-        <h2>Where to send fan mail</h2>
-        <p>
-            Pixel the Cat
-            <br>
-            12 Windowsill Road
-            <br>
-            Napton
-        </p>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Emphasis</title>
+</head>
+<body>
+    <h1>Party plan</h1>
+    <p>The party is on <strong>Friday</strong> at <em>exactly</em> 6pm. Please do not be late!</p>
+
+    <hr>
+
+    <p>
+        Roses are red,<br>
+        Violets are blue,<br>
+        HTML is fun,<br>
+        And so are you.
+    </p>
+</body>
 </html>
 `
     },
     {
-      title: 'Important and highlighted words',
+      title: 'Lists',
       guide: `
-<h3>Making words stand out ✨</h3>
-<p>These elements go <i>inside</i> a paragraph, around a few words:</p>
+<h3>Lists 📋</h3>
+<p>HTML has three kinds of lists. The first two use <code>&lt;li&gt;</code> (list item) elements inside a container:</p>
 <ul>
-<li><code>&lt;strong&gt;</code>: <strong>important</strong> (shown in bold).</li>
-<li><code>&lt;em&gt;</code>: <em>emphasis</em>, the way you stress a word when speaking (shown in italic).</li>
-<li><code>&lt;mark&gt;</code>: <mark>highlighted</mark>, like a highlighter pen.</li>
-<li><code>&lt;small&gt;</code>: the small print.</li>
-<li><code>&lt;sub&gt;</code> and <code>&lt;sup&gt;</code>: below or above the line, as in H<sub>2</sub>O and 10<sup>2</sup>.</li>
+<li><code>&lt;ul&gt;</code>: <b>unordered</b> list (bullets). Order doesn't matter, like a shopping list.</li>
+<li><code>&lt;ol&gt;</code>: <b>ordered</b> list (numbers). Order matters, like a recipe.</li>
+<li><code>&lt;dl&gt;</code>: <b>description</b> list, with <code>&lt;dt&gt;</code> (term) and <code>&lt;dd&gt;</code> (description) pairs. Perfect for glossaries.</li>
+</ul>
+<p>Russian dolls again: only <code>&lt;li&gt;</code> elements go directly inside a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>. To <b>nest</b> a list, put the inner list <i>inside an <code>&lt;li&gt;</code></i>, not next to it.</p>
+<p>Handy <code>&lt;ol&gt;</code> attributes: <code>start="5"</code> (begin at 5), <code>reversed</code> (count down), <code>type="A"</code> (letters).</p>
+<h4>Try it</h4>
+<ol>
+<li>Change the shopping <code>&lt;ul&gt;</code> to <code>&lt;ol&gt;</code> (both tags!).</li>
+<li>Add <code>reversed</code> to the pancake list: <code>&lt;ol reversed&gt;</code>.</li>
+<li>In Blocks, find the nested list inside "Fruit". Where does it sit?</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Make a "Top 5 movies" list that counts down from 5 to 1.</li>
+<li>Add a sub-list of toppings inside one of the pancake steps.</li>
+<li>Build a small glossary with <code>&lt;dl&gt;</code> for three words you know well.</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Lists</title>
+</head>
+<body>
+    <h2>Shopping list</h2>
+    <ul>
+        <li>Bread</li>
+        <li>Fruit
+            <ul>
+                <li>Apples</li>
+                <li>Bananas</li>
+            </ul>
+        </li>
+        <li>Milk</li>
+    </ul>
+
+    <h2>Pancakes</h2>
+    <ol>
+        <li>Mix flour, eggs and milk.</li>
+        <li>Heat the pan.</li>
+        <li>Pour and flip.</li>
+    </ol>
+
+    <h2>Glossary</h2>
+    <dl>
+        <dt>HTML</dt>
+        <dd>The language that structures web pages.</dd>
+        <dt>Element</dt>
+        <dd>A building brick of a page.</dd>
+    </dl>
+</body>
+</html>
+`
+    },
+    {
+      title: 'Quotes, code and abbreviations',
+      guide: `
+<h3>Elements with meaning 💬</h3>
+<p>HTML has elements for many special kinds of text:</p>
+<ul>
+<li><code>&lt;blockquote&gt;</code>: a longer quotation, as its own block. Add <code>cite="url"</code> for the source.</li>
+<li><code>&lt;q&gt;</code>: a short inline quote. The browser adds quotation marks for you.</li>
+<li><code>&lt;cite&gt;</code>: the title of a work (a book, a film).</li>
 <li><code>&lt;code&gt;</code>: a bit of computer code.</li>
+<li><code>&lt;pre&gt;</code>: <b>pre</b>formatted text: spaces and line breaks are kept exactly. Great for code with <code>&lt;code&gt;</code> inside.</li>
+<li><code>&lt;abbr title="..."&gt;</code>: an abbreviation. Hover to see the full meaning.</li>
+<li><code>&lt;time datetime="2026-12-25"&gt;</code>: a date/time that machines can read.</li>
 </ul>
-<p>Notice how they describe <b>meaning</b>, not looks. A screen reader can say a <code>&lt;strong&gt;</code> word more firmly. If you only want bold because it looks nice, that's a job for CSS.</p>
-<p>In the HTML pane each one sits on its own line, so you can see the dolls clearly. Spaces between them are squashed into one, so the sentence still reads normally in the Result.</p>
 <h4>Try it</h4>
 <ol>
-<li>Wrap the word "never" in <code>&lt;strong&gt;</code>.</li>
-<li>Highlight "Saturday" with <code>&lt;mark&gt;</code>.</li>
+<li>Hover over "HTML" in the Result. A tooltip appears thanks to <code>title</code>.</li>
+<li>Add extra spaces inside the <code>&lt;pre&gt;</code> block and see them preserved. Compare with a normal paragraph.</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Write the chemical formula for carbon dioxide: CO<sub>2</sub>.</li>
-<li>Write "the 1st of May" with "st" raised using <code>&lt;sup&gt;</code>.</li>
+<li>Quote your favourite movie line with <code>&lt;blockquote&gt;</code> and name it using <code>&lt;cite&gt;</code>.</li>
+<li>Add an abbreviation like <code>NASA</code> or <code>LOL</code> with its meaning.</li>
+<li>Use <code>&lt;time&gt;</code> for your birthday.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Dragon care</title>
-    </head>
-    <body>
-        <h1>How to look after your dragon 🐉</h1>
-        <p>
-            Dragons are
-            <strong>very</strong>
-            friendly, but you must never feed them after midnight.
-        </p>
-        <p>
-            They
-            <em>love</em>
-            a warm bath on Saturday.
-        </p>
-        <p>
-            Water is H
-            <sub>2</sub>
-            O. Dragons prefer it at 10
-            <sup>3</sup>
-            degrees.
-        </p>
-        <p>
-            To call your dragon, type
-            <code>whistle()</code>
-            on your keyboard.
-        </p>
-        <p>
-            <small>Not responsible for singed eyebrows.</small>
-        </p>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Quotes',
-      guide: `
-<h3>Quoting someone 💬</h3>
-<ul>
-<li><code>&lt;blockquote&gt;</code>: a long quote that stands on its own, usually indented.</li>
-<li><code>&lt;q&gt;</code>: a short quote inside a sentence. The browser adds the quote marks for you!</li>
-<li><code>&lt;cite&gt;</code>: the title of a work: a book, a film, a song.</li>
-</ul>
-<p>Quoting properly gives credit to the person who said it, and tells the browser which words aren't yours.</p>
-<h4>Try it</h4>
-<ol>
-<li>Change the words of the <code>&lt;blockquote&gt;</code>.</li>
-<li>Notice that the <code>&lt;q&gt;</code> has no quote marks in the code, but has them in the Result.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a quote from your favourite book, with its title in <code>&lt;cite&gt;</code>.</li>
-<li>Write a sentence with a short <code>&lt;q&gt;</code> quote from a friend.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Quotes</title>
-    </head>
-    <body>
-        <h1>Words of wisdom 🦉</h1>
-        <blockquote>
-            <p>The best way to learn to code is to write lots of code, and to make lots of mistakes.</p>
-        </blockquote>
-        <p>
-            My teacher always says
-            <q>Mistakes are proof that you are trying.</q>
-        </p>
-        <p>
-            My favourite book is
-            <cite>The Hobbit</cite>
-            by J.R.R. Tolkien.
-        </p>
-    </body>
-</html>
-`
-    }
-  ],
+<head>
+    <meta charset="utf-8">
+    <title>Quotes and code</title>
+</head>
+<body>
+    <h1>Words, words, words</h1>
 
-  /* ======================================================================
-     3. LISTS
-     ====================================================================== */
-  '📋 Lists': [
-    {
-      title: 'Bullet and numbered lists',
-      guide: `
-<h3>Lists 📝</h3>
-<p>Lists are everywhere on the web: menus, recipes, top tens, to-do lists.</p>
-<ul>
-<li><code>&lt;ul&gt;</code>: an <b>unordered</b> list, with bullets. Use it when the order doesn't matter.</li>
-<li><code>&lt;ol&gt;</code>: an <b>ordered</b> list, with numbers. Use it when the order matters, like the steps of a recipe.</li>
-<li><code>&lt;li&gt;</code>: a <b>list item</b>. It always lives directly inside a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>.</li>
-</ul>
-<p>The numbers update themselves: move an item and everything is renumbered for you. 🔢</p>
-<h4>Try it</h4>
-<ol>
-<li>Add "Sprinkles" to the ingredients.</li>
-<li>In the Blocks pane, drag the last step to the top. Watch the numbers.</li>
-<li>Change the <code>&lt;ul&gt;</code> into an <code>&lt;ol&gt;</code> (both tags!).</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add <code>start="5"</code> to the <code>&lt;ol&gt;</code> tag: <code>&lt;ol start="5"&gt;</code>. What changes?</li>
-<li>Try <code>&lt;ol reversed&gt;</code> for a countdown! 🚀</li>
-<li>Make a top 3 list of your favourite films.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Pancakes</title>
-    </head>
-    <body>
-        <h1>Perfect pancakes 🥞</h1>
-        <h2>Ingredients</h2>
-        <ul>
-            <li>1 cup of flour</li>
-            <li>1 egg</li>
-            <li>1 cup of milk</li>
-            <li>A pinch of salt</li>
-        </ul>
-        <h2>Steps</h2>
-        <ol>
-            <li>Mix everything in a big bowl.</li>
-            <li>Heat a pan with a little butter.</li>
-            <li>Pour in some batter and wait for bubbles.</li>
-            <li>Flip! Then eat. 😋</li>
-        </ol>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Lists inside lists',
-      guide: `
-<h3>Lists inside lists 🪆</h3>
-<p>Remember the Russian dolls? A list item can hold a whole new list. To nest a list, put the new <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> <b>inside</b> an <code>&lt;li&gt;</code>, after its text.</p>
-<p>The browser indents the inner list and often changes the bullet style, so you can see the levels.</p>
-<p>⚠️ A list can only have <code>&lt;li&gt;</code> children. Putting the inner list directly inside the <code>&lt;ul&gt;</code> (instead of inside an <code>&lt;li&gt;</code>) is a common mistake.</p>
-<h4>Try it</h4>
-<ol>
-<li>In the Blocks pane, find the inner list inside the "Fruit" item.</li>
-<li>Add "Cherries" to the fruit list.</li>
-<li>Add a "Snacks" item to the outer list, with its own inner list.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Go three levels deep: add types of apple inside "Apples".</li>
-<li>Make a table of contents for a book, with chapters and sections.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Shopping list</title>
-    </head>
-    <body>
-        <h1>Shopping list 🛒</h1>
-        <ul>
-            <li>
-                Fruit
-                <ul>
-                    <li>Apples</li>
-                    <li>Bananas</li>
-                </ul>
-            </li>
-            <li>
-                Vegetables
-                <ul>
-                    <li>Carrots</li>
-                    <li>Peas</li>
-                </ul>
-            </li>
-            <li>Bread</li>
-        </ul>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Description lists',
-      guide: `
-<h3>Description lists 📖</h3>
-<p>A <b>description list</b> pairs things with what they mean, like a glossary or a dictionary:</p>
-<ul>
-<li><code>&lt;dl&gt;</code>: the description list.</li>
-<li><code>&lt;dt&gt;</code>: a <b>term</b>: the word being described.</li>
-<li><code>&lt;dd&gt;</code>: its <b>description</b>.</li>
-</ul>
-<p>They're also great for facts about something: "Height: 2 metres", "Favourite food: honey".</p>
-<h4>Try it</h4>
-<ol>
-<li>Add a new term "Tag" with its description.</li>
-<li>Give one term two <code>&lt;dd&gt;</code> descriptions. That's allowed!</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Make a fact file about your favourite animal: size, food, home.</li>
-<li>Write a mini dictionary of words from another language.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Web words</title>
-    </head>
-    <body>
-        <h1>Web words 🕸️</h1>
-        <dl>
-            <dt>HTML</dt>
-            <dd>The language that describes the content of a web page.</dd>
-            <dt>CSS</dt>
-            <dd>The language that makes a web page look good.</dd>
-            <dt>Browser</dt>
-            <dd>The program you use to visit web pages.</dd>
-        </dl>
-    </body>
-</html>
-`
-    }
-  ],
+    <blockquote>
+        <p>The only way to do great work is to love what you do.</p>
+    </blockquote>
 
-  /* ======================================================================
-     4. LINKS
-     ====================================================================== */
-  '🔗 Links': [
-    {
-      title: 'Links to other pages',
-      guide: `
-<h3>Links: the "web" in world wide web 🕸️</h3>
-<p>Links join pages together. A link is an <code>&lt;a&gt;</code> element (<b>a</b> for <i>anchor</i>):</p>
-<pre><code>&lt;a href="https://www.wikipedia.org"&gt;Wikipedia&lt;/a&gt;</code></pre>
-<ul>
-<li><code>href</code> is an <b>attribute</b>: extra information written inside the opening tag, as <code>name="value"</code>. Here it's the address the link goes to.</li>
-<li>The content between the tags is what you click.</li>
-<li><code>target="_blank"</code> opens the link in a new tab. Add <code>rel="noopener"</code> with it, for safety.</li>
-</ul>
-<p>♿ Write link text that makes sense on its own: "Read the dinosaur facts" is much better than "click here".</p>
-<p>🔒 The Result pane is a safe sandbox, so links may not open there. Use the ↗ button at the top of the Result pane to open your page in a real tab and test them.</p>
-<h4>Try it</h4>
-<ol>
-<li>Change the text of the Wikipedia link.</li>
-<li>Change the address of the second link to your favourite website.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a third link that opens in a new tab.</li>
-<li>Put a link in the middle of a sentence, inside a <code>&lt;p&gt;</code>.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>My favourite websites</title>
-    </head>
-    <body>
-        <h1>My favourite websites ⭐</h1>
-        <ul>
-            <li>
-                <a href="https://www.wikipedia.org">Wikipedia, the free encyclopedia</a>
-            </li>
-            <li>
-                <a href="https://www.nasa.gov" target="_blank" rel="noopener">NASA space news</a>
-            </li>
-        </ul>
-        <p>
-            I also love
-            <a href="https://css.icantech.org" target="_blank" rel="noopener">CSS Intro</a>
-            for making pages pretty.
-        </p>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Jumping around a page',
-      guide: `
-<h3>Jump links 🦘</h3>
-<p>Links can also jump to a spot on the <i>same</i> page. It takes two steps:</p>
-<ol>
-<li>Give the destination an <code>id</code>: <code>&lt;h2 id="dessert"&gt;</code>. An id is a unique name; use each one only once per page.</li>
-<li>Link to it with a <code>#</code> and the id: <code>&lt;a href="#dessert"&gt;</code>.</li>
-</ol>
-<p>Long pages often start with a mini table of contents made of jump links.</p>
-<h4>Try it</h4>
-<ol>
-<li>Click the links at the top of the Result pane.</li>
-<li>Add a "Back to the top" link at the end, pointing to <code>#top</code>.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a "Drinks" section with an id, and a link to it in the menu.</li>
-<li>What happens if two elements share the same id? (Spoiler: only the first one is used. Ids must be unique!)</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Café menu</title>
-    </head>
-    <body>
-        <h1 id="top">Café menu ☕</h1>
-        <ul>
-            <li>
-                <a href="#breakfast">Breakfast</a>
-            </li>
-            <li>
-                <a href="#lunch">Lunch</a>
-            </li>
-            <li>
-                <a href="#dessert">Dessert</a>
-            </li>
-        </ul>
-        <h2 id="breakfast">Breakfast 🍳</h2>
-        <p>Eggs, toast, pancakes, cereal, fruit salad, yoghurt and honey.</p>
-        <p>Served every morning until eleven.</p>
-        <h2 id="lunch">Lunch 🥪</h2>
-        <p>Soup of the day, sandwiches, salads and jacket potatoes.</p>
-        <p>Ask about our special of the day!</p>
-        <h2 id="dessert">Dessert 🍰</h2>
-        <p>Chocolate cake, apple pie, ice cream and cookies.</p>
-        <p>Every dessert comes with a smile.</p>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Email and phone links',
-      guide: `
-<h3>Email and phone links 📞</h3>
-<p>The <code>href</code> doesn't have to be a web address:</p>
-<ul>
-<li><code>href="mailto:hello@example.com"</code> opens a new email.</li>
-<li><code>href="tel:+441234567890"</code> calls the number, on a phone.</li>
-</ul>
-<p>They're handy on "Contact us" pages. On a phone, tapping a <code>tel:</code> link starts a call straight away! 📱</p>
-<h4>Try it</h4>
-<ol>
-<li>Change the email address in both the <code>href</code> and the text.</li>
-<li>Open your page with the ↗ button and click the email link.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a subject to the email link: <code>mailto:hello@example.com?subject=Hello</code>.</li>
-<li>Add a contact section to one of your own pages.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Contact us</title>
-    </head>
-    <body>
-        <h1>Contact the pet shop 🐹</h1>
-        <p>
-            Email:
-            <a href="mailto:hello@example.com">hello@example.com</a>
-        </p>
-        <p>
-            Phone:
-            <a href="tel:+441234567890">01234 567890</a>
-        </p>
-    </body>
-</html>
-`
-    }
-  ],
+    <p>As the saying goes, <q>practice makes progress</q>.</p>
 
-  /* ======================================================================
-     5. IMAGES
-     ====================================================================== */
-  '🖼️ Images': [
-    {
-      title: 'Your first picture',
-      guide: `
-<h3>Pictures! 📸</h3>
-<p>The <code>&lt;img&gt;</code> element shows a picture. It's a void element, so it has no closing tag. It needs two attributes:</p>
-<ul>
-<li><code>src</code> (<i>source</i>): the address of the picture file.</li>
-<li><code>alt</code> (<i>alternative text</i>): a short description of the picture.</li>
-</ul>
-<h4>Why alt matters ♿</h4>
-<p>The <code>alt</code> text is read aloud by screen readers for people who can't see the picture. It's also shown if the picture fails to load. Describe what matters: "A black puppy looking up at the camera" beats "image1".</p>
-<p>You can also add <code>width</code> and <code>height</code> (in pixels), so the browser keeps the right space for the picture while it loads.</p>
-<h4>Try it</h4>
-<ol>
-<li>Break the <code>src</code> on purpose (delete a letter). The alt text appears instead!</li>
-<li>Change the <code>width</code> to <code>200</code>, then <code>500</code>.</li>
-<li>Swap the puppy for the pug: change <code>237</code> to <code>1025</code> in the address. 🐶</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a second picture from the same site, and write a good alt text for it.</li>
-<li>Try <code>https://picsum.photos/400/300</code> (no id). Reload the Result: a random photo every time! 🎲</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Puppy page</title>
-    </head>
-    <body>
-        <h1>Meet Shadow 🐾</h1>
-        <img src="https://picsum.photos/id/237/400/300" alt="A black puppy looking up at the camera" width="400" height="300">
-        <p>Shadow loves long walks and short baths.</p>
-    </body>
+    <p>I am learning <abbr title="HyperText Markup Language">HTML</abbr>.</p>
+
+    <p>To make a heading, use the <code>h1</code> element:</p>
+    <pre><code>&lt;h1&gt;
+    My heading
+&lt;/h1&gt;</code></pre>
+
+    <p>See you on <time datetime="2026-12-25">Christmas Day</time>!</p>
+</body>
 </html>
 `
     },
     {
-      title: 'Pictures with captions',
+      title: 'Comments and special characters',
       guide: `
-<h3>Captions: figure and figcaption 🏷️</h3>
-<p>When a picture needs a caption, wrap them both in a <code>&lt;figure&gt;</code>:</p>
+<h3>Two tricks every coder needs</h3>
+<h4>💭 Comments</h4>
+<p>A comment is a note for humans that the browser ignores:</p>
+<pre><code>&lt;!-- TODO: add more cat photos --&gt;</code></pre>
+<p>Use comments to explain your code, or to temporarily switch off a piece without deleting it.</p>
+<h4>🔣 Special characters (entities)</h4>
+<p>The characters <code>&lt;</code> and <code>&gt;</code> mean "tag" to the browser. To show them as text, use <b>entities</b>, short codes that begin with <code>&amp;</code> and end with <code>;</code>:</p>
 <ul>
-<li><code>&lt;figure&gt;</code>: a self-contained piece, such as a picture, diagram or chart.</li>
-<li><code>&lt;figcaption&gt;</code>: its caption.</li>
-</ul>
-<p>The caption is joined to the picture: the browser (and screen readers) know they belong together.</p>
-<p>💡 alt text and captions do different jobs. The alt <i>replaces</i> the picture; the caption <i>adds</i> to it, and everyone sees it.</p>
-<h4>Try it</h4>
-<ol>
-<li>Change a caption.</li>
-<li>Add a third animal: the walrus lives at <code>https://picsum.photos/id/1084/300/200</code>. 🦭</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Turn this into a zoo guide: add a <code>&lt;p&gt;</code> about each animal under its figure.</li>
-<li>Find out what happens to a figure without a <code>&lt;figcaption&gt;</code>. Is it still allowed? (Yes!)</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>The zoo</title>
-    </head>
-    <body>
-        <h1>A day at the zoo 🦁</h1>
-        <figure>
-            <img src="https://picsum.photos/id/1074/300/200" alt="A lion resting on a rock" width="300" height="200">
-            <figcaption>Leo the lion, having his afternoon nap.</figcaption>
-        </figure>
-        <figure>
-            <img src="https://picsum.photos/id/433/300/200" alt="A brown bear standing in the grass" width="300" height="200">
-            <figcaption>Bruno the bear, looking for honey.</figcaption>
-        </figure>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Clickable pictures',
-      guide: `
-<h3>Pictures as links 👆</h3>
-<p>Remember the Russian dolls? Put an <code>&lt;img&gt;</code> <b>inside</b> an <code>&lt;a&gt;</code> and the whole picture becomes a link.</p>
-<p>♿ When a picture is the only thing inside a link, its alt text becomes the link's name. So describe where the link goes: "Open the full-size strawberries photo".</p>
-<h4>Try it</h4>
-<ol>
-<li>Open your page with the ↗ button and click a picture.</li>
-<li>Change one link to point to the full-size photo: <code>https://picsum.photos/id/1080/1200/800</code>.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a third clickable picture to the gallery.</li>
-<li>Make the links open in a new tab.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Fruit gallery</title>
-    </head>
-    <body>
-        <h1>Fruit gallery 🍓</h1>
-        <p>Click a picture to see it bigger.</p>
-        <a href="https://picsum.photos/id/1080/1200/800">
-            <img src="https://picsum.photos/id/1080/240/160" alt="Open the full-size strawberries photo" width="240" height="160">
-        </a>
-        <a href="${MEDIA}/cc0-images/grapefruit-slice-332-332.jpg">
-            <img src="${MEDIA}/cc0-images/grapefruit-slice-332-332.jpg" alt="Open the full-size grapefruit slice photo" width="160" height="160">
-        </a>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Emojis and symbols',
-      guide: `
-<h3>Emojis and special characters 😎</h3>
-<p>Emojis are just text, so you can type them straight into HTML: 🎉 🐙 🚀. On most computers there's an emoji picker: <b>Windows key + .</b> on Windows, <b>Ctrl+Cmd+Space</b> on a Mac.</p>
-<p>The <code>&lt;meta charset="utf-8"&gt;</code> line in the head is what makes them display properly.</p>
-<h4>Characters with special jobs</h4>
-<p>Some characters mean something in HTML. To show a real <code>&lt;</code> on the page without starting a tag, write an <b>entity</b>: a code between <code>&amp;</code> and <code>;</code>.</p>
-<ul>
-<li><code>&amp;lt;</code> gives &lt; and <code>&amp;gt;</code> gives &gt;</li>
+<li><code>&amp;lt;</code> gives &lt;</li>
+<li><code>&amp;gt;</code> gives &gt;</li>
 <li><code>&amp;amp;</code> gives &amp;</li>
-<li><code>&amp;copy;</code> gives &copy;, <code>&amp;hearts;</code> gives &hearts;</li>
+<li><code>&amp;quot;</code> gives "</li>
+<li><code>&amp;copy;</code> gives &copy; and <code>&amp;nbsp;</code> gives a non-breaking space</li>
 </ul>
+<p>With <code>&lt;meta charset="utf-8"&gt;</code> you can usually type emojis and letters like é, ñ, 日本 directly. 🎉</p>
 <h4>Try it</h4>
 <ol>
-<li>Add three emojis to the heading.</li>
-<li>Look at how the <code>&lt;p&gt;</code> tag is written in the last paragraph of the code.</li>
+<li>Remove the comment markers around the "secret" paragraph to reveal it.</li>
+<li>Replace <code>&amp;lt;</code> with a real <code>&lt;</code> in the code sample, and see how the browser gets confused.</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Add a footer line: © 2026 and your name, using <code>&amp;copy;</code>.</li>
-<li>Write the sentence "3 &lt; 5 &amp; 5 &gt; 3" so it shows up correctly.</li>
+<li>Write a paragraph that shows the text: <code>Use &lt;p&gt; for paragraphs</code>.</li>
+<li>Add a copyright line: © 2026 Your Name.</li>
+<li>Hide a paragraph with a comment, and add a comment note to yourself.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Emoji party</title>
-    </head>
-    <body>
-        <h1>Emoji party 🎉</h1>
-        <p>Animals: 🐙 🦄 🐢 🦖</p>
-        <p>Food: 🍕 🍩 🍉 🌮</p>
-        <p>I &hearts; HTML &amp; emojis!</p>
-        <p>To make a paragraph, write &lt;p&gt; and &lt;/p&gt;.</p>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Comments and entities</title>
+</head>
+<body>
+    <!-- This comment is invisible in the result. -->
+    <h1>Secrets</h1>
+
+    <p>Visible paragraph.</p>
+
+    <!--
+    <p>This paragraph is hidden. Remove the comment markers to reveal it!</p>
+    -->
+
+    <p>To make a paragraph, write &lt;p&gt;Hello&lt;/p&gt;.</p>
+    <p>Salt &amp; pepper</p>
+    <p>&copy; 2026 My Website</p>
+</body>
 </html>
 `
     }
   ],
 
   /* ======================================================================
-     6. SOUND AND VIDEO
+     3. LINKS AND IMAGES
      ====================================================================== */
-  '🎬 Sound and video': [
+  '🔗 Links and images': [
     {
-      title: 'Play a sound',
+      title: 'Attributes',
       guide: `
-<h3>Sound! 🔊</h3>
-<p>The <code>&lt;audio&gt;</code> element plays a sound file. Add the <code>controls</code> attribute to show play, pause and volume buttons:</p>
-<pre><code>&lt;audio controls src="roar.mp3"&gt;&lt;/audio&gt;</code></pre>
-<p><code>controls</code> is a <b>boolean attribute</b>: it has no value. Being there means "yes", leaving it out means "no".</p>
-<p>Other boolean attributes you can try: <code>loop</code> (play again and again) and <code>muted</code>.</p>
-<p>🙉 Please don't make sounds play by themselves when a page opens. It's annoying, and most browsers block it anyway.</p>
-<h4>Try it</h4>
-<ol>
-<li>Press play. RAWR! 🦖</li>
-<li>Remove <code>controls</code>. Where did the player go?</li>
-<li>Add <code>loop</code> to the audio tag.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Write a fact file about the T-Rex under the player, using a description list.</li>
-<li>Add a sentence explaining the sound, for people who can't hear it.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Dinosaur sounds</title>
-    </head>
-    <body>
-        <h1>Dinosaur sounds 🦖</h1>
-        <p>What did a T-Rex sound like? Nobody knows for sure, but here's a guess:</p>
-        <audio controls src="${MEDIA}/cc0-audio/t-rex-roar.mp3"></audio>
-        <p>Press play, and maybe turn the volume down first!</p>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Play a video',
-      guide: `
-<h3>Video! 🎥</h3>
-<p>The <code>&lt;video&gt;</code> element works just like <code>&lt;audio&gt;</code>, but with pictures:</p>
+<h3>Attributes: extra settings ⚙️</h3>
+<p>Elements can carry extra information called <b>attributes</b>. They live in the <b>opening tag</b>, written as <code>name="value"</code>:</p>
+<pre><code>&lt;p lang="fr" title="A French greeting"&gt;Bonjour!&lt;/p&gt;</code></pre>
 <ul>
-<li><code>controls</code>: show the play bar.</li>
-<li><code>width</code>: how wide, in pixels.</li>
-<li><code>poster</code>: a picture shown before the video starts.</li>
-<li><code>loop</code>, <code>muted</code>: as for audio.</li>
+<li>Separate attributes with a space.</li>
+<li>Put values in quotes.</li>
+<li>Some attributes have no value; their presence is enough (like <code>reversed</code> or <code>disabled</code>).</li>
 </ul>
-<h4>Choosing a file</h4>
-<p>Not every browser plays every type of video file. So instead of a <code>src</code> attribute, you can put several <code>&lt;source&gt;</code> elements inside the video. The browser plays the first one it understands. 🪆</p>
-<p>Any text inside the video element is shown only by very old browsers that can't play video at all.</p>
+<h4>Global attributes: work on any element</h4>
+<ul>
+<li><code>id</code>: a unique name for one element on the page.</li>
+<li><code>class</code>: a label shared by many elements (mostly used by CSS).</li>
+<li><code>title</code>: a tooltip shown on hover.</li>
+<li><code>lang</code>: the language of this element's text.</li>
+<li><code>hidden</code>: hides the element.</li>
+</ul>
+<p>In the Blocks pane, attributes are displayed on each block. Try editing them there!</p>
 <h4>Try it</h4>
 <ol>
-<li>Press play and watch the flower bloom 🌸</li>
-<li>Change the <code>width</code> to <code>250</code>.</li>
-<li>Add <code>loop</code> and <code>muted</code> to the video tag.</li>
+<li>Hover over the heading in the Result to see its <code>title</code> tooltip.</li>
+<li>Add the <code>hidden</code> attribute to one paragraph.</li>
+<li>Change an <code>id</code> value in the Blocks pane. Does the Result change?</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Add a <code>poster</code>: <code>poster="https://picsum.photos/id/1080/400/300"</code>.</li>
-<li>Wrap the video in a <code>&lt;figure&gt;</code> with a <code>&lt;figcaption&gt;</code>.</li>
+<li>Add a <code>title</code> to every paragraph.</li>
+<li>Write a Spanish greeting with <code>lang="es"</code>.</li>
+<li>Give two elements the same <code>class</code> and one a unique <code>id</code>. Why can't two elements share an id?</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Nature videos</title>
-    </head>
-    <body>
-        <h1>Nature in fast forward 🌸</h1>
-        <p>This video squeezes hours of a flower opening into a few seconds.</p>
-        <video controls width="400">
-            <source src="${MEDIA}/cc0-videos/flower.webm" type="video/webm">
-            <source src="${MEDIA}/cc0-videos/flower.mp4" type="video/mp4">
-            Sorry, your browser can't play this video.
-        </video>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Attributes</title>
+</head>
+<body>
+    <h1 id="main-title" title="Hover over me!">Attributes</h1>
+    <p class="greeting" lang="fr">Bonjour tout le monde!</p>
+    <p class="greeting" lang="es">Hola a todos!</p>
+    <p class="secret" hidden>You found me!</p>
+</body>
 </html>
 `
     },
     {
-      title: 'A multimedia page',
+      title: 'Links',
       guide: `
-<h3>Putting it all together 🎪</h3>
-<p>Here's a page that mixes everything so far: headings, text, pictures, captions, sound and video. Real websites are made exactly like this, one element at a time.</p>
-<p>Look at the Blocks pane: can you see each part of the page as a set of dolls?</p>
+<h3>The "H" in HTML: hyperlinks 🌐</h3>
+<p>Links are what make the web a <i>web</i>. The <code>&lt;a&gt;</code> (anchor) element creates them, using the <code>href</code> attribute for the destination:</p>
+<pre><code>&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;</code></pre>
+<ul>
+<li>The <b>content</b> (the text between the tags) is what visitors click. Make it descriptive: "Read our menu" beats "click here".</li>
+<li><code>href</code> = "hypertext reference": the address.</li>
+<li><code>target="_blank"</code> opens in a new tab. If you use it, also add <code>rel="noopener"</code> for safety.</li>
+<li><code>title</code> adds a tooltip.</li>
+</ul>
+<h4>Absolute vs relative</h4>
+<ul>
+<li><b>Absolute:</b> the full address, <code>https://en.wikipedia.org/wiki/Cat</code>. Used for other websites.</li>
+<li><b>Relative:</b> a path from the current page, like <code>about.html</code> or <code>images/cat.jpg</code>. Used for your own site's pages.</li>
+</ul>
+<p>Links can also wrap other elements, such as an image!</p>
 <h4>Try it</h4>
 <ol>
-<li>Collapse and expand the blocks to see the structure.</li>
-<li>Drag the video figure above the sound figure.</li>
+<li>Click the links in the Result. (Some may be blocked from inside this playground. That's normal.)</li>
+<li>Remove <code>target="_blank"</code>. How does the behavior change?</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Add a section about the surfer: <code>${MEDIA}/cc0-images/surfer-240-200.jpg</code> 🏄</li>
-<li>Add a list of your three favourite sounds of nature.</li>
-<li>Make the T-Rex link to a page about dinosaurs.</li>
+<li>Create a list of three links to your favourite sites.</li>
+<li>Rewrite a "click here" link so the text explains where it goes.</li>
+<li>Turn a whole heading into a link, by nesting an <code>&lt;a&gt;</code> inside an <code>&lt;h2&gt;</code>.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Wild things</title>
-    </head>
-    <body>
-        <h1>Wild things 🌍</h1>
-        <p>Pictures, sounds and videos from the wild side of the web.</p>
-        <h2>See 👀</h2>
-        <figure>
-            <img src="${MEDIA}/cc0-images/elephant-660-480.jpg" alt="An elephant walking across dry grass" width="330" height="240">
-            <figcaption>An elephant on a long walk.</figcaption>
-        </figure>
-        <h2>Hear 👂</h2>
-        <figure>
-            <audio controls src="${MEDIA}/cc0-audio/t-rex-roar.mp3"></audio>
-            <figcaption>A (pretend) T-Rex roar.</figcaption>
-        </figure>
-        <h2>Watch 🍿</h2>
-        <figure>
-            <video controls width="330" src="${MEDIA}/cc0-videos/flower.mp4"></video>
-            <figcaption>A flower opening, sped up.</figcaption>
-        </figure>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Links</title>
+</head>
+<body>
+    <h1>Links</h1>
+
+    <p>Learn about cats on <a href="https://en.wikipedia.org/wiki/Cat" target="_blank" rel="noopener">Wikipedia</a>.</p>
+
+    <p>Or visit <a href="https://example.com" title="An example website">Example.com</a>.</p>
+
+    <p>Click here to see my <a href="about.html">About page</a>. (It doesn't exist yet!)</p>
+</body>
+</html>
+`
+    },
+    {
+      title: 'Jumping around: anchors and more links',
+      guide: `
+<h3>Links that jump around 🦘</h3>
+<p>Links aren't just for other websites:</p>
+<h4>📍 Same-page links</h4>
+<p>Give an element an <code>id</code>, then link to it with <code>#</code> plus that id:</p>
+<pre><code>&lt;h2 id="chapter2"&gt;Chapter 2&lt;/h2&gt;
+&lt;a href="#chapter2"&gt;Jump to chapter 2&lt;/a&gt;</code></pre>
+<p>This is how tables of contents and "back to top" links work.</p>
+<h4>📧 Other kinds of links</h4>
+<ul>
+<li><code>href="mailto:hi@example.com"</code>: opens an email.</li>
+<li><code>href="tel:+441234567890"</code>: starts a phone call on phones.</li>
+<li><code>href="notes.pdf" download</code>: downloads a file.</li>
+</ul>
+<h4>Try it</h4>
+<ol>
+<li>Click the links in the table of contents. The page jumps.</li>
+<li>Click "Back to top".</li>
+<li>Change an <code>id</code> without changing the link. The link stops working. Why?</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Add a fourth chapter, with an id, and a link to it in the table of contents.</li>
+<li>Add a <code>mailto:</code> link at the bottom.</li>
+<li>Make "Back to top" link to the <code>id</code> of the <code>&lt;h1&gt;</code>.</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Anchors</title>
+</head>
+<body>
+    <h1 id="top">The Great Book</h1>
+
+    <h2>Contents</h2>
+    <ul>
+        <li><a href="#ch1">Chapter 1</a></li>
+        <li><a href="#ch2">Chapter 2</a></li>
+        <li><a href="#ch3">Chapter 3</a></li>
+    </ul>
+
+    <h2 id="ch1">Chapter 1: The Beginning</h2>
+    <p>Once upon a time, there was a web page with a very long story. It needed lots of text to make the page scroll.</p>
+    <p>The hero kept walking. And walking. And walking some more. The road was long and the paragraphs were many.</p>
+    <p>Still walking. Nothing but road ahead and the occasional tree.</p>
+    <p><a href="#top">Back to top</a></p>
+
+    <h2 id="ch2">Chapter 2: The Middle</h2>
+    <p>The hero met a friendly dragon. They became friends, which was unexpected.</p>
+    <p>The dragon loved reading HTML. It had very strong opinions about closing tags.</p>
+    <p>Together, they climbed a mountain made of nested lists.</p>
+    <p><a href="#top">Back to top</a></p>
+
+    <h2 id="ch3">Chapter 3: The End</h2>
+    <p>And they all validated happily ever after.</p>
+    <p><a href="#top">Back to top</a></p>
+</body>
+</html>
+`
+    },
+    {
+      title: 'Images',
+      guide: `
+<h3>Pictures! 🖼️</h3>
+<p>The <code>&lt;img&gt;</code> element shows an image. It's a <b>void element</b> (no closing tag) whose work is done by attributes:</p>
+<pre><code>&lt;img src="cat.jpg" alt="A grey cat asleep on a sofa" width="300"&gt;</code></pre>
+<ul>
+<li><code>src</code>: where the picture file is (a path or full URL).</li>
+<li><code>alt</code>: <b>alternative text</b>, a short description. It's read aloud by screen readers, shown if the image fails to load, and used by search engines. <b>Never skip it!</b></li>
+<li><code>width</code> / <code>height</code>: size in pixels. Giving at least width helps the page load smoothly.</li>
+</ul>
+<h4>Writing good alt text</h4>
+<ul>
+<li>Describe what matters in context, briefly: "Golden retriever catching a frisbee".</li>
+<li>Don't start with "Image of...": the screen reader already says it's an image.</li>
+<li>For purely decorative images, use an empty alt: <code>alt=""</code>.</li>
+</ul>
+<h4>Figures and captions</h4>
+<p>To pair an image with a caption, wrap them in <code>&lt;figure&gt;</code> and use <code>&lt;figcaption&gt;</code>.</p>
+<p>📸 The pictures here come from picsum.photos, a free service for sample photos. They need an internet connection.</p>
+<h4>Try it</h4>
+<ol>
+<li>Change the <code>width</code> from <code>300</code> to <code>150</code>.</li>
+<li>Break the image on purpose by changing the <code>src</code> to a bad address. See the <code>alt</code> text appear instead.</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Wrap the second image in a link (<code>&lt;a&gt;</code>) to make it clickable.</li>
+<li>Write great alt text for each picture.</li>
+<li>Add a <code>&lt;figcaption&gt;</code> to the second image.</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Images</title>
+</head>
+<body>
+    <h1>My photo album</h1>
+
+    <img src="https://picsum.photos/id/237/300/200" alt="A black puppy looking up at the camera" width="300">
+
+    <figure>
+        <img src="https://picsum.photos/id/1015/300/200" alt="A river winding through a valley" width="300">
+        <figcaption>A river in the mountains.</figcaption>
+    </figure>
+</body>
 </html>
 `
     }
   ],
 
   /* ======================================================================
-     7. TABLES
+     4. PAGE STRUCTURE
+     ====================================================================== */
+  '🏗️ Page structure': [
+    {
+      title: 'div and span',
+      guide: `
+<h3>Generic containers 📦</h3>
+<p>Sometimes you need to group things, but no existing element fits. HTML has two "blank" elements with no special meaning:</p>
+<ul>
+<li><code>&lt;div&gt;</code>: a generic <b>block</b> container. It starts on a new line, like a paragraph.</li>
+<li><code>&lt;span&gt;</code>: a generic <b>inline</b> container. It sits inside text, like <code>&lt;strong&gt;</code>.</li>
+</ul>
+<p>On their own they change nothing visible, but they're perfect for grouping things so you can style them later with CSS (using <code>class</code> and <code>id</code>) 🎨, or find them with JavaScript.</p>
+<h4>Block vs inline</h4>
+<p><b>Block</b> elements (<code>div</code>, <code>p</code>, <code>h1</code>, <code>ul</code>...) stack vertically, each on its own line. <b>Inline</b> elements (<code>span</code>, <code>a</code>, <code>strong</code>, <code>img</code>...) flow along inside a line of text.</p>
+<p>💡 Rule of thumb: reach for <code>div</code> and <code>span</code> only if no meaningful element fits. The next lesson shows the better options.</p>
+<h4>Try it</h4>
+<ol>
+<li>In Blocks, see how each <code>&lt;div class="card"&gt;</code> groups a heading and a paragraph.</li>
+<li>Add a <code>&lt;span class="price"&gt;</code> around a word in a paragraph. Nothing changes visually. That's expected!</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Add a third card for a drink. Use the same structure.</li>
+<li>Put a <code>&lt;div&gt;</code> around the two cards to group them as a "menu".</li>
+<li>Look at the page in CSS Intro later: this grouping is what makes styling possible!</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>div and span</title>
+</head>
+<body>
+    <h1>Cafe menu</h1>
+
+    <div class="card">
+        <h2>Pancakes</h2>
+        <p>Fluffy and warm. Only <span class="price">$5</span>.</p>
+    </div>
+
+    <div class="card">
+        <h2>Hot chocolate</h2>
+        <p>Thick and sweet. Only <span class="price">$3</span>.</p>
+    </div>
+</body>
+</html>
+`
+    },
+    {
+      title: 'Semantic page layout',
+      guide: `
+<h3>Giving structure meaning 🏛️</h3>
+<p>A <code>&lt;div&gt;</code> says nothing about its contents. HTML5 gave us <b>semantic elements</b> that describe the <i>role</i> of each part of a page:</p>
+<ul>
+<li><code>&lt;header&gt;</code>: introductory content: logo, site title, tagline.</li>
+<li><code>&lt;nav&gt;</code>: a group of main navigation links.</li>
+<li><code>&lt;main&gt;</code>: the main content of the page. <b>Use only one</b> per page.</li>
+<li><code>&lt;section&gt;</code>: a themed group of content, usually with a heading.</li>
+<li><code>&lt;article&gt;</code>: a self-contained piece that would make sense alone: a blog post, a news story, a comment.</li>
+<li><code>&lt;aside&gt;</code>: side content, loosely related: a sidebar, a fun fact.</li>
+<li><code>&lt;footer&gt;</code>: closing info: copyright, contact, links.</li>
+</ul>
+<h4>Why bother?</h4>
+<ul>
+<li>♿ Screen reader users can jump straight to "main" or "navigation".</li>
+<li>🔍 Search engines understand your page better.</li>
+<li>🧹 Your code is easier to read than a pile of <code>&lt;div&gt;</code>s.</li>
+</ul>
+<p>Visually, they look like plain blocks: just like divs! The difference is in the meaning. Look at the Blocks pane to see the structure as a layered page.</p>
+<h4>Try it</h4>
+<ol>
+<li>Find each semantic element in the Blocks pane.</li>
+<li>Add another <code>&lt;article&gt;</code> inside <code>&lt;main&gt;</code>.</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Build the page skeleton for your own blog: header, nav, main with two articles, aside and footer.</li>
+<li>Decide: is a "contact" link list inside the footer a <code>&lt;nav&gt;</code>? (Both answers can be okay: discuss why!)</li>
+<li>Replace one semantic element with a <code>&lt;div&gt;</code> and think about what's lost.</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Semantic layout</title>
+</head>
+<body>
+    <header>
+        <h1>The Cat Blog 🐱</h1>
+        <p>Stories from the sofa</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Posts</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article>
+            <h2>Why cats love boxes</h2>
+            <p>A box is a fort, a bed and a mystery all at once.</p>
+        </article>
+
+        <article>
+            <h2>The 3am zoomies</h2>
+            <p>Nobody knows why. Everybody suffers.</p>
+        </article>
+    </main>
+
+    <aside>
+        <h2>Did you know?</h2>
+        <p>A group of cats is called a clowder.</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 The Cat Blog</p>
+    </footer>
+</body>
+</html>
+`
+    }
+  ],
+
+  /* ======================================================================
+     5. TABLES
      ====================================================================== */
   '📊 Tables': [
     {
       title: 'Your first table',
       guide: `
-<h3>Tables: rows and cells 📊</h3>
-<p>Tables show data in rows and columns, like a spreadsheet or a timetable. They're built from dolls, of course:</p>
+<h3>Tables: data in rows and columns 🧮</h3>
+<p>Use tables for <b>tabular data</b>: things that make sense in a grid, like schedules, scores and prices. (Not for page layout. That's CSS's job.)</p>
+<p>Think of Russian dolls again, three levels deep:</p>
 <ul>
-<li><code>&lt;table&gt;</code>: the whole table.</li>
-<li><code>&lt;tr&gt;</code>: a <b>table row</b>.</li>
-<li><code>&lt;th&gt;</code>: a <b>heading</b> cell (bold and centered by default).</li>
-<li><code>&lt;td&gt;</code>: a normal data cell.</li>
+<li><code>&lt;table&gt;</code>: the whole table</li>
+<li><code>&lt;tr&gt;</code>: a <b>t</b>able <b>r</b>ow</li>
+<li><code>&lt;th&gt;</code>: a <b>t</b>able <b>h</b>eader cell (bold and centered by default)</li>
+<li><code>&lt;td&gt;</code>: a <b>t</b>able <b>d</b>ata cell</li>
 </ul>
-<p>Every row should have the same number of cells, so the columns line up.</p>
-<p>💡 Tables are for <b>data</b>, not for arranging a page into columns. Page layout is a job for CSS.</p>
+<p>A table is built <b>row by row</b>. Each row lists its cells from left to right. Every row should have the same number of cells.</p>
+<p>🖍️ Tables have no borders by default. We've added a <code>border="1"</code> attribute to help you see the grid while learning. It's an old trick: the proper way is CSS, which you can learn at <a href="https://css.icantech.org" target="_blank" rel="noopener">css.icantech.org</a>.</p>
 <h4>Try it</h4>
 <ol>
-<li>Add a row for a new pet.</li>
-<li>Add a "Favourite food" column: a <code>&lt;th&gt;</code> in the first row, then a <code>&lt;td&gt;</code> in every other row.</li>
+<li>Add a new row for Wednesday.</li>
+<li>Look at the Blocks pane: how many cells does each row have?</li>
+<li>Change a <code>&lt;th&gt;</code> to <code>&lt;td&gt;</code> to see how header cells differ.</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Make a table of your school timetable for one day.</li>
-<li>What happens if one row has more cells than the others?</li>
+<li>Add a "Break" column to the schedule.</li>
+<li>Build a table of your 3 favourite games with columns Name, Platform, Rating.</li>
+<li>What happens if one row has one cell fewer than the others?</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Our pets</title>
-    </head>
-    <body>
-        <h1>Our class pets 🐹</h1>
-        <table>
-            <tr>
-                <th>Name</th>
-                <th>Animal</th>
-                <th>Age</th>
-            </tr>
-            <tr>
-                <td>Nibbles</td>
-                <td>Hamster</td>
-                <td>2</td>
-            </tr>
-            <tr>
-                <td>Bubbles</td>
-                <td>Goldfish</td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>Speedy</td>
-                <td>Tortoise</td>
-                <td>45</td>
-            </tr>
-        </table>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Tables</title>
+</head>
+<body>
+    <h1>School timetable</h1>
+
+    <table border="1">
+        <tr>
+            <th>Day</th>
+            <th>First lesson</th>
+            <th>Second lesson</th>
+        </tr>
+        <tr>
+            <td>Monday</td>
+            <td>Maths</td>
+            <td>Art</td>
+        </tr>
+        <tr>
+            <td>Tuesday</td>
+            <td>Science</td>
+            <td>Music</td>
+        </tr>
+    </table>
+</body>
 </html>
 `
     },
     {
       title: 'Better tables',
       guide: `
-<h3>Captions, heads and bodies 🧾</h3>
-<p>Bigger tables deserve more structure:</p>
+<h3>Tables with structure 🏢</h3>
+<p>Larger tables benefit from labelled parts:</p>
 <ul>
-<li><code>&lt;caption&gt;</code>: the table's title. It goes first, right inside <code>&lt;table&gt;</code>.</li>
-<li><code>&lt;thead&gt;</code>: the heading rows.</li>
-<li><code>&lt;tbody&gt;</code>: the main data rows.</li>
-<li><code>&lt;tfoot&gt;</code>: summary rows, such as totals.</li>
+<li><code>&lt;caption&gt;</code>: the table's title (first child of <code>&lt;table&gt;</code>).</li>
+<li><code>&lt;thead&gt;</code>: the header rows.</li>
+<li><code>&lt;tbody&gt;</code>: the main rows.</li>
+<li><code>&lt;tfoot&gt;</code>: summary rows, like totals.</li>
 </ul>
 <h4>Merging cells</h4>
 <ul>
-<li><code>colspan="2"</code>: a cell that stretches across two columns.</li>
-<li><code>rowspan="2"</code>: a cell that stretches down two rows.</li>
+<li><code>colspan="2"</code>: a cell stretches across 2 columns.</li>
+<li><code>rowspan="2"</code>: a cell stretches down 2 rows.</li>
 </ul>
-<p>♿ Screen readers use the <code>&lt;th&gt;</code> cells to tell listeners which column and row they're in, so always mark your headings.</p>
+<p>When a cell spans, remember to <b>leave out</b> the cells it replaces, or the row gets too long.</p>
+<h4>♿ Accessibility</h4>
+<p>On header cells, <code>scope="col"</code> or <code>scope="row"</code> tells screen readers whether the header labels a column or a row.</p>
 <h4>Try it</h4>
 <ol>
-<li>Find the cell with <code>colspan</code>. Change it to <code>1</code> and see what breaks.</li>
-<li>Add a new planet row to the <code>&lt;tbody&gt;</code>.</li>
+<li>Look at the "Total" row. It uses <code>colspan="2"</code>. Change it to <code>1</code>. What breaks?</li>
+<li>Add a new item to the <code>&lt;tbody&gt;</code>.</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Add a "Rings?" column.</li>
-<li>Make a league table for your favourite sport, with a caption.</li>
+<li>Add a "Cost" cell for a new item and update the total.</li>
+<li>Make the "Fruit" cell span two rows with <code>rowspan</code>: remember to remove a cell elsewhere!</li>
+<li>Add a <code>&lt;caption&gt;</code> to a table of your own.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Planets</title>
-    </head>
-    <body>
-        <h1>Space facts 🪐</h1>
-        <table>
-            <caption>The rocky planets</caption>
-            <thead>
-                <tr>
-                    <th>Planet</th>
-                    <th>Moons</th>
-                    <th>Day length</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th>Mercury</th>
-                    <td>0</td>
-                    <td>59 Earth days</td>
-                </tr>
-                <tr>
-                    <th>Venus</th>
-                    <td>0</td>
-                    <td>243 Earth days</td>
-                </tr>
-                <tr>
-                    <th>Earth</th>
-                    <td>1</td>
-                    <td>24 hours</td>
-                </tr>
-                <tr>
-                    <th>Mars</th>
-                    <td>2</td>
-                    <td>24.6 hours</td>
-                </tr>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th>Total moons</th>
-                    <td colspan="2">3</td>
-                </tr>
-            </tfoot>
-        </table>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Better tables</title>
+</head>
+<body>
+    <table border="1">
+        <caption>Party shopping</caption>
+        <thead>
+            <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Balloons</th>
+                <td>20</td>
+                <td>$10</td>
+            </tr>
+            <tr>
+                <th scope="row">Cake</th>
+                <td>1</td>
+                <td>$25</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2">Total</td>
+                <td>$35</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
 </html>
 `
     }
   ],
 
   /* ======================================================================
-     8. FORMS
+     6. FORMS
      ====================================================================== */
-  '📝 Forms': [
+  '📋 Forms': [
     {
-      title: 'Text boxes and buttons',
+      title: 'Form basics',
       guide: `
-<h3>Forms: let visitors talk back 🗣️</h3>
-<p>Forms collect information: sign-ups, searches, quizzes, orders. The main dolls:</p>
+<h3>Talking back to the website 💬</h3>
+<p>Forms let visitors <b>type, choose and send</b> information: search boxes, sign-ups, comments. The building blocks:</p>
 <ul>
-<li><code>&lt;form&gt;</code>: holds all the fields.</li>
-<li><code>&lt;label&gt;</code>: the name of a field.</li>
-<li><code>&lt;input&gt;</code>: a box to type in (a void element).</li>
-<li><code>&lt;button&gt;</code>: a button to click.</li>
+<li><code>&lt;form&gt;</code>: the container. Its <code>action</code> says where to send the data, and <code>method</code> how.</li>
+<li><code>&lt;label&gt;</code>: the text that describes a field.</li>
+<li><code>&lt;input&gt;</code>: a field. Its <code>type</code> attribute changes what it is: <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>date</code>, <code>color</code>, <code>range</code>...</li>
+<li><code>&lt;button&gt;</code>: usually <code>type="submit"</code> to send the form.</li>
 </ul>
-<h4>Connecting labels ♿</h4>
-<p>Give the input an <code>id</code>, and give the label a matching <code>for</code>: <code>&lt;label for="name"&gt;</code>. Now clicking the label puts the cursor in the box, and screen readers announce the label when the box is selected.</p>
-<p>Other handy attributes: <code>placeholder</code> (a hint shown in an empty box), <code>required</code> (the form can't be sent empty) and <code>name</code> (the name the answer is sent under).</p>
-<p>📮 Sending a form needs a server to receive it, which is beyond HTML. Here we focus on building the form itself.</p>
+<h4>Labels matter ♿</h4>
+<p>Connect a label to its input with matching <code>for</code> and <code>id</code>:</p>
+<pre><code>&lt;label for="name"&gt;Name&lt;/label&gt;
+&lt;input type="text" id="name" name="name"&gt;</code></pre>
+<p>Now clicking the label focuses the field, and screen readers announce it properly. The <code>name</code> attribute is the label used when the data is sent.</p>
+<p>⚠️ In this playground a form has nowhere to send its data, so pressing Submit may just reload the preview. That's normal.</p>
 <h4>Try it</h4>
 <ol>
-<li>Click on the word "Name" in the Result. Where does the cursor go?</li>
-<li>Change the placeholder text.</li>
-<li>Leave the name empty and click the button: <code>required</code> stops you!</li>
+<li>Click on the word "Email" in the Result. The email field gets focus.</li>
+<li>Change the email input's <code>type</code> to <code>text</code> and notice the difference on a phone keyboard.</li>
+<li>Try the different types: <code>date</code>, <code>color</code>, <code>range</code>.</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Add a "Favourite colour" field with its own label.</li>
-<li>Add a <code>&lt;textarea&gt;</code> for a longer message (it has a closing tag!).</li>
+<li>Add a "Favourite colour" field using <code>type="color"</code>.</li>
+<li>Add a "Birthday" field using <code>type="date"</code>.</li>
+<li>Put each label + input pair inside its own <code>&lt;p&gt;</code> so they stack neatly.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Join the club</title>
-    </head>
-    <body>
-        <h1>Join the coding club 💻</h1>
-        <form>
-            <p>
-                <label for="name">Name</label>
-                <input id="name" name="name" placeholder="e.g. Ada" required>
-            </p>
-            <p>
-                <label for="age">Age</label>
-                <input id="age" name="age" type="number" min="5" max="18">
-            </p>
-            <p>
-                <button type="submit">Sign me up!</button>
-            </p>
-        </form>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Choices: checkboxes, radios and menus',
-      guide: `
-<h3>Making choices ☑️</h3>
-<p>The <code>type</code> attribute turns an <code>&lt;input&gt;</code> into many different things:</p>
-<ul>
-<li><code>type="checkbox"</code>: tick as many as you like.</li>
-<li><code>type="radio"</code>: pick exactly one. Radios with the same <code>name</code> form a group.</li>
-<li><code>type="email"</code>, <code>"date"</code>, <code>"color"</code>, <code>"range"</code>: special boxes with built-in helpers. 🎨</li>
-</ul>
-<p>For a long list of options, use a drop-down menu: <code>&lt;select&gt;</code> holding <code>&lt;option&gt;</code> elements.</p>
-<p>Put the label <i>around</i> a checkbox or radio and it's connected automatically, no <code>id</code> needed.</p>
-<h4>Try it</h4>
-<ol>
-<li>Pick a size: only one radio can be on at a time.</li>
-<li>Add a "Mushrooms" checkbox.</li>
-<li>Try the colour picker!</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a <code>type="date"</code> field for the delivery day.</li>
-<li>Add the <code>checked</code> attribute to a checkbox. What does it do?</li>
-<li>Add <code>selected</code> to an <code>&lt;option&gt;</code>.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Pizza order</title>
-    </head>
-    <body>
-        <h1>Build your pizza 🍕</h1>
-        <form>
-            <h2>Size</h2>
-            <p>
-                <label>
-                    <input type="radio" name="size" value="small">
-                    Small
-                </label>
-                <label>
-                    <input type="radio" name="size" value="large">
-                    Large
-                </label>
-            </p>
-            <h2>Toppings</h2>
-            <p>
-                <label>
-                    <input type="checkbox" name="topping" value="cheese">
-                    Extra cheese
-                </label>
-                <label>
-                    <input type="checkbox" name="topping" value="olives">
-                    Olives
-                </label>
-            </p>
-            <h2>Crust</h2>
-            <p>
-                <label for="crust">Crust</label>
-                <select id="crust" name="crust">
-                    <option>Thin</option>
-                    <option>Thick</option>
-                    <option>Stuffed</option>
-                </select>
-            </p>
-            <p>
-                <label for="box">Box colour</label>
-                <input id="box" name="box" type="color" value="#ff6347">
-            </p>
-            <p>
-                <button type="submit">Order now</button>
-            </p>
-        </form>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'A quiz form',
-      guide: `
-<h3>Group your questions 🧩</h3>
-<p>Long forms are easier to fill in when the questions are grouped:</p>
-<ul>
-<li><code>&lt;fieldset&gt;</code>: a group of related fields, drawn with a border.</li>
-<li><code>&lt;legend&gt;</code>: the title of the group. It goes first in the fieldset.</li>
-<li><code>&lt;textarea&gt;</code>: a big box for longer answers. Unlike <code>&lt;input&gt;</code>, it has a closing tag.</li>
-</ul>
-<p>♿ A screen reader reads the legend with each question in the group, so "Question 1: Paris" makes sense.</p>
-<h4>Try it</h4>
-<ol>
-<li>Answer the quiz in the Result pane.</li>
-<li>Add a third possible answer to question 1.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a third question in its own fieldset.</li>
-<li>Make a feedback form for a film: star rating radios, and a textarea for comments.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Space quiz</title>
-    </head>
-    <body>
-        <h1>Space quiz 🚀</h1>
-        <form>
-            <fieldset>
-                <legend>Question 1: Which planet is the biggest?</legend>
-                <label>
-                    <input type="radio" name="q1" value="jupiter">
-                    Jupiter
-                </label>
-                <label>
-                    <input type="radio" name="q1" value="mars">
-                    Mars
-                </label>
-            </fieldset>
-            <fieldset>
-                <legend>Question 2: What would you take to the Moon?</legend>
-                <textarea name="q2" rows="3" cols="40" placeholder="A sandwich, obviously"></textarea>
-            </fieldset>
-            <p>
-                <button type="submit">Check my answers</button>
-            </p>
-        </form>
-    </body>
-</html>
-`
-    }
-  ],
+<head>
+    <meta charset="utf-8">
+    <title>Form basics</title>
+</head>
+<body>
+    <h1>Join the club</h1>
 
-  /* ======================================================================
-     9. PAGE STRUCTURE
-     ====================================================================== */
-  '🏗️ Page structure': [
-    {
-      title: 'Header, main and footer',
-      guide: `
-<h3>The big parts of a page 🏗️</h3>
-<p>Most websites share the same shape. HTML has an element for each big part:</p>
-<ul>
-<li><code>&lt;header&gt;</code>: the top: logo, site name, maybe a menu.</li>
-<li><code>&lt;nav&gt;</code>: the main navigation links.</li>
-<li><code>&lt;main&gt;</code>: the main content. Only one per page.</li>
-<li><code>&lt;footer&gt;</code>: the bottom: copyright, contact, small links.</li>
-</ul>
-<p>These are called <b>semantic</b> elements: their names say what they are for. They don't look special in the Result, but browsers, search engines and screen readers understand them. A screen reader user can jump straight to the <code>&lt;main&gt;</code> content, skipping the menu! ♿</p>
-<p>🎨 Want the header to be a colourful banner and the nav a row of buttons? That's exactly what <a href="https://css.icantech.org" target="_blank" rel="noopener">CSS Intro</a> teaches. HTML gives the structure; CSS adds the looks.</p>
-<h4>Try it</h4>
-<ol>
-<li>Find the header, nav, main and footer in the Blocks pane.</li>
-<li>Add a "Contact" link to the nav.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a second paragraph to the main content.</li>
-<li>Put the year and your name in the footer, with <code>&amp;copy;</code>.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Bean's Bakery</title>
-    </head>
-    <body>
-        <header>
-            <h1>Bean's Bakery 🥐</h1>
-            <nav>
-                <a href="#">Home</a>
-                <a href="#">Menu</a>
-                <a href="#">Visit us</a>
-            </nav>
-        </header>
-        <main>
-            <h2>Fresh every morning</h2>
-            <p>We bake bread, buns and cakes before the sun comes up.</p>
-        </main>
-        <footer>
-            <p>Bean's Bakery, 3 Crumb Street.</p>
-        </footer>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Sections, articles and asides',
-      guide: `
-<h3>Organising the main content 🗂️</h3>
-<ul>
-<li><code>&lt;section&gt;</code>: a themed part of a page, usually with its own heading.</li>
-<li><code>&lt;article&gt;</code>: a piece that makes sense on its own: a blog post, a news story, a review.</li>
-<li><code>&lt;aside&gt;</code>: something related but extra: a fun fact, a "see also" box.</li>
-<li><code>&lt;time&gt;</code>: a date or time, with a computer-readable version in <code>datetime</code>.</li>
-</ul>
-<p>🤔 Article or section? Ask: "Could I share this piece on its own?" If yes, it's an article.</p>
-<h4>Try it</h4>
-<ol>
-<li>Add a second <code>&lt;article&gt;</code> with its own heading, date and text.</li>
-<li>Add another fun fact to the aside.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Change the date of a post: update both the text and the <code>datetime</code>.</li>
-<li>Turn this into a blog about your hobby, with three posts.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Space blog</title>
-    </head>
-    <body>
-        <header>
-            <h1>My space blog 🔭</h1>
-        </header>
-        <main>
-            <section>
-                <h2>Latest posts</h2>
-                <article>
-                    <h3>I saw Saturn's rings!</h3>
-                    <p>
-                        Posted on
-                        <time datetime="2026-11-20">20 November 2026</time>
-                    </p>
-                    <p>With my new telescope, Saturn looked like a tiny hat. 🪐</p>
-                </article>
-            </section>
-            <aside>
-                <h2>Fun fact</h2>
-                <p>A day on Venus is longer than a year on Venus!</p>
-            </aside>
-        </main>
-        <footer>
-            <p>Written by a future astronaut.</p>
-        </footer>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'div and span: the generic boxes',
-      guide: `
-<h3>When nothing else fits: div and span 📦</h3>
-<p>Sometimes no element has the right meaning. Then use a generic box:</p>
-<ul>
-<li><code>&lt;div&gt;</code>: a generic <b>block</b> box. It starts on a new line and takes the full width.</li>
-<li><code>&lt;span&gt;</code>: a generic <b>inline</b> box, for a few words inside a line of text.</li>
-</ul>
-<p>On their own, they don't change anything you can see! They become useful with two attributes:</p>
-<ul>
-<li><code>class="..."</code>: a label you can reuse on many elements, such as <code>class="card"</code>.</li>
-<li><code>id="..."</code>: a unique name, used once per page.</li>
-</ul>
-<p>Classes are the hooks that CSS uses to style things. In <a href="https://css.icantech.org" target="_blank" rel="noopener">CSS Intro</a> you'd write <code>.card { ... }</code> to turn every card into a coloured box with rounded corners.</p>
-<p>💡 Reach for a meaningful element first (<code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;figure&gt;</code>...). <code>&lt;div&gt;</code> is the last resort.</p>
-<h4>Try it</h4>
-<ol>
-<li>Add a third trading card <code>&lt;div&gt;</code>, copying the others.</li>
-<li>Wrap the word "legendary" in a <code>&lt;span class="rare"&gt;</code>.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Which elements could replace the divs here and carry more meaning? (Hint: each card could be an <code>&lt;article&gt;</code>!)</li>
-<li>Load this page's HTML into CSS Intro and style the <code>.card</code> class.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Trading cards</title>
-    </head>
-    <body>
-        <h1>Monster trading cards 👾</h1>
-        <div class="card">
-            <h2>Blobby</h2>
-            <p>
-                Power:
-                <span class="power">7</span>
-            </p>
-            <p>Bounces on enemies.</p>
-        </div>
-        <div class="card">
-            <h2>Zappo</h2>
-            <p>
-                Power:
-                <span class="power">9</span>
-            </p>
-            <p>A legendary electric monster.</p>
-        </div>
-    </body>
-</html>
-`
-    }
-  ],
-
-  /* ======================================================================
-     10. MORE FUN
-     ====================================================================== */
-  '🎁 More fun': [
-    {
-      title: 'Click to reveal',
-      guide: `
-<h3>Secrets and surprises 🎁</h3>
-<p><code>&lt;details&gt;</code> makes a box that opens and closes when you click it, with no programming at all!</p>
-<ul>
-<li><code>&lt;summary&gt;</code>: the part you click. It goes first, inside <code>&lt;details&gt;</code>.</li>
-<li>Everything else inside the details stays hidden until it's opened.</li>
-<li>Add the <code>open</code> attribute to start it open.</li>
-</ul>
-<p>Perfect for quizzes, FAQs, spoilers and jokes. 🤭</p>
-<h4>Try it</h4>
-<ol>
-<li>Click each joke to see the answer.</li>
-<li>Add <code>open</code> to the first <code>&lt;details&gt;</code> tag.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add two jokes of your own.</li>
-<li>Make a quiz where each answer is hidden in a <code>&lt;details&gt;</code>.</li>
-<li>Put a picture inside a details, as a surprise reveal!</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Joke book</title>
-    </head>
-    <body>
-        <h1>The joke book 😂</h1>
-        <details>
-            <summary>Why did the web developer leave the restaurant?</summary>
-            <p>Because of the table layout. 🍽️</p>
-        </details>
-        <details>
-            <summary>What does a baby computer call its father?</summary>
-            <p>Data! 👶</p>
-        </details>
-        <details>
-            <summary>Why was the HTML page so calm?</summary>
-            <p>Because it had a good head on its body. 🧘</p>
-        </details>
-    </body>
-</html>
-`
-    },
-    {
-      title: 'Progress bars and meters',
-      guide: `
-<h3>Bars and gauges 📈</h3>
-<ul>
-<li><code>&lt;progress value="70" max="100"&gt;</code>: how far a task has got, like a download.</li>
-<li><code>&lt;meter value="0.3"&gt;</code>: a measurement in a range, like a fuel gauge or a battery level. With <code>low</code>, <code>high</code> and <code>optimum</code> the browser colours it to show whether the value is good or bad.</li>
-</ul>
-<p>The text between the tags is a fallback, used by screen readers and very old browsers.</p>
-<h4>Try it</h4>
-<ol>
-<li>Change the progress <code>value</code> to <code>100</code>. Level complete! 🏁</li>
-<li>Change the battery meter value to <code>0.1</code>, then <code>0.9</code>. Watch the colour change.</li>
-</ol>
-<h4>🏆 Challenges</h4>
-<ol>
-<li>Add a meter for how full your pencil case is.</li>
-<li>Make a "levels completed" list, each with its own progress bar.</li>
-</ol>
-`,
-      code: `
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Game status</title>
-    </head>
-    <body>
-        <h1>Game status 🎮</h1>
+    <form action="#" method="post">
         <p>
-            <label for="level">Level 3 completed:</label>
-            <progress id="level" value="70" max="100">70%</progress>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name">
         </p>
         <p>
-            <label for="battery">Controller battery:</label>
-            <meter id="battery" value="0.3" low="0.25" high="0.75" optimum="1">30%</meter>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
         </p>
-    </body>
+        <p>
+            <label for="pw">Password</label>
+            <input type="password" id="pw" name="pw">
+        </p>
+        <button type="submit">Sign up</button>
+    </form>
+</body>
 </html>
 `
     },
     {
-      title: 'Embed a map',
+      title: 'Choices and long text',
       guide: `
-<h3>A page inside your page 🗺️</h3>
-<p>An <code>&lt;iframe&gt;</code> (<i>inline frame</i>) shows another web page inside yours. It's how websites embed maps, videos and games.</p>
+<h3>More ways to answer ✅</h3>
 <ul>
-<li><code>src</code>: the address of the page to show.</li>
-<li><code>width</code> and <code>height</code>: the size of the window.</li>
-<li><code>title</code>: a description for screen readers ♿</li>
+<li><b>Checkboxes</b> (<code>type="checkbox"</code>): pick <i>any number</i>.</li>
+<li><b>Radio buttons</b> (<code>type="radio"</code>): pick <i>exactly one</i>. Radios in the same group share the same <code>name</code>.</li>
+<li><code>&lt;select&gt;</code> with <code>&lt;option&gt;</code> children: a drop-down menu. Another Russian doll!</li>
+<li><code>&lt;textarea&gt;</code>: a multi-line text box (<code>rows</code> and <code>cols</code> control its size). It has a closing tag.</li>
 </ul>
-<p>Not every site agrees to be embedded. Many sites (and video platforms) offer a ready-made "Embed" snippet you can copy and paste.</p>
+<p>Each option has a <code>value</code>: that's what gets sent, and it can differ from the text people see.</p>
+<h4>Grouping</h4>
+<p>Wrap related fields in a <code>&lt;fieldset&gt;</code> and name the group with <code>&lt;legend&gt;</code>. It's great for radio-button questions.</p>
+<h4>Starting values</h4>
+<ul>
+<li><code>checked</code>: pre-select a checkbox or radio.</li>
+<li><code>selected</code>: pre-select an option.</li>
+<li><code>value="..."</code>: a starting value for text fields.</li>
+</ul>
 <h4>Try it</h4>
 <ol>
-<li>Drag the map around and zoom in.</li>
-<li>Change the <code>height</code> to <code>400</code>.</li>
+<li>Click several checkboxes, then several radio buttons. What's the difference?</li>
+<li>Change one radio's <code>name</code> so it's no longer in the group.</li>
 </ol>
 <h4>🏆 Challenges</h4>
 <ol>
-<li>Go to openstreetmap.org, find your town, and use <b>Share → HTML</b> to get your own iframe.</li>
-<li>Add a caption with <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code>.</li>
+<li>Add a new pizza topping and a new size.</li>
+<li>Pre-select "Medium" with the <code>checked</code> attribute.</li>
+<li>Add a "Special instructions" <code>&lt;textarea&gt;</code>.</li>
 </ol>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Where in the world</title>
-    </head>
-    <body>
-        <h1>Where in the world? 🌍</h1>
-        <p>Here is the Eiffel Tower in Paris:</p>
-        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=2.287%2C48.854%2C2.302%2C48.862&layer=mapnik&marker=48.8584%2C2.2945" width="450" height="300" title="Map of the area around the Eiffel Tower"></iframe>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>Choices</title>
+</head>
+<body>
+    <h1>Build your pizza 🍕</h1>
+
+    <form action="#">
+        <fieldset>
+            <legend>Size</legend>
+            <label><input type="radio" name="size" value="s"> Small</label>
+            <label><input type="radio" name="size" value="m"> Medium</label>
+            <label><input type="radio" name="size" value="l"> Large</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Toppings</legend>
+            <label><input type="checkbox" name="top" value="cheese" checked> Cheese</label>
+            <label><input type="checkbox" name="top" value="olives"> Olives</label>
+            <label><input type="checkbox" name="top" value="pepper"> Pepper</label>
+        </fieldset>
+
+        <p>
+            <label for="crust">Crust</label>
+            <select id="crust" name="crust">
+                <option value="thin">Thin</option>
+                <option value="thick" selected>Thick</option>
+                <option value="stuffed">Cheese-stuffed</option>
+            </select>
+        </p>
+
+        <button type="submit">Order</button>
+    </form>
+</body>
 </html>
 `
     },
     {
-      title: 'Where next? 🧭',
+      title: 'Helpful forms',
       guide: `
-<h3>You did it! 🎉</h3>
-<p>You now know the building blocks of every web page: text, lists, links, pictures, sound, video, tables, forms and page structure. That's a lot of dolls! 🪆</p>
-<p>Your pages have the right <b>structure</b> and <b>content</b>. The next step is making them look amazing.</p>
-<h4>Next stop: CSS Intro 🎨</h4>
-<p><a href="https://css.icantech.org" target="_blank" rel="noopener">CSS Intro</a> teaches you how to add colours, fonts, spacing, layouts and even animations. The HTML you wrote here works there too: copy it across and start decorating!</p>
-<h4>Keep practising</h4>
+<h3>Forms that help people ✋</h3>
+<p>HTML can check input for you, with no code. Add these attributes to inputs:</p>
 <ul>
-<li>Use <b>Share</b> to send your page to a friend as a link.</li>
-<li>Use <b>Export</b> to download your page and open it in any browser.</li>
-<li>When you visit a website, right-click and choose "View page source". It's all HTML underneath!</li>
+<li><code>required</code>: the field can't be empty.</li>
+<li><code>placeholder="..."</code>: gray hint text shown until the user types. (Not a replacement for a label!)</li>
+<li><code>minlength</code> / <code>maxlength</code>: text length limits.</li>
+<li><code>min</code> / <code>max</code> / <code>step</code>: limits for numbers and dates.</li>
+<li><code>pattern="[0-9]{4}"</code>: text must match a pattern (a "regular expression").</li>
+<li><code>type="email"</code> and <code>type="url"</code> check for the right shape automatically.</li>
+<li><code>disabled</code>: cannot be used. <code>readonly</code>: can be seen but not changed.</li>
+<li><code>autocomplete</code>: helps browsers fill in things like names and addresses.</li>
 </ul>
+<p>Try submitting the form below with empty or wrong data. The browser stops you and shows a message. ✨</p>
+<p>💡 Browser checks are for convenience only: a real website must <i>also</i> check the data on its server.</p>
+<h4>Try it</h4>
+<ol>
+<li>Click "Register" with nothing filled in.</li>
+<li>Type an age of 5, or of 150.</li>
+<li>Remove <code>required</code> from the name field and submit again.</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Require a username of between 3 and 12 characters.</li>
+<li>Add a "Website" field with <code>type="url"</code>.</li>
+<li>Add a checkbox "I agree to the rules" that must be ticked (<code>required</code>).</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Helpful forms</title>
+</head>
+<body>
+    <h1>Register</h1>
+
+    <form action="#">
+        <p>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your full name">
+        </p>
+        <p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+            <label for="age">Age (8 to 120)</label>
+            <input type="number" id="age" name="age" min="8" max="120">
+        </p>
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>
+`
+    }
+  ],
+
+  /* ======================================================================
+     7. MEDIA AND MORE
+     ====================================================================== */
+  '🎬 Media and more': [
+    {
+      title: 'Audio and video',
+      guide: `
+<h3>Sound and motion 🎵🎥</h3>
+<p>No plugins needed: browsers play media natively.</p>
+<ul>
+<li><code>&lt;audio src="sound.mp3" controls&gt;&lt;/audio&gt;</code></li>
+<li><code>&lt;video src="movie.mp4" controls width="320"&gt;&lt;/video&gt;</code></li>
+</ul>
+<p>Useful attributes:</p>
+<ul>
+<li><code>controls</code>: show the play/pause/volume bar. Without it, nothing visible appears!</li>
+<li><code>autoplay</code>: start automatically (browsers often block this unless <code>muted</code>).</li>
+<li><code>loop</code>, <code>muted</code>, <code>poster="image.jpg"</code> (a preview picture for videos).</li>
+</ul>
+<h4>Fallbacks and formats</h4>
+<p>Different browsers support different formats. Use <code>&lt;source&gt;</code> children to offer several, and the first that works is used. Any text inside the element shows only to old browsers.</p>
+<p>♿ Videos with speech should have captions, offered with <code>&lt;track kind="captions" src="..."&gt;</code>.</p>
+<p>🎞️ The sample media in this lesson is hosted by MDN and needs an internet connection.</p>
+<h4>Try it</h4>
+<ol>
+<li>Press play on the audio and on the video.</li>
+<li>Remove <code>controls</code> from the video. What's left?</li>
+<li>Add <code>loop</code> to the audio.</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Resize the video with <code>width</code>.</li>
+<li>Make the video start muted and looping: <code>autoplay muted loop</code>.</li>
+<li>Think: why do browsers block autoplay with sound?</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Audio and video</title>
+</head>
+<body>
+    <h1>Media</h1>
+
+    <h2>A dinosaur roar 🦖</h2>
+    <audio controls>
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <h2>A flower 🌸</h2>
+    <video controls width="320">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+        Your browser does not support video.
+    </video>
+</body>
+</html>
+`
+    },
+    {
+      title: 'Embedding other pages',
+      guide: `
+<h3>A page inside a page 🪟</h3>
+<p>The <code>&lt;iframe&gt;</code> ("inline frame") shows <i>another web page</i> inside yours. It's how maps, videos and widgets from other sites are embedded.</p>
+<pre><code>&lt;iframe src="https://example.com" title="Example" width="400" height="200"&gt;&lt;/iframe&gt;</code></pre>
+<ul>
+<li><code>src</code>: the page to show.</li>
+<li><code>width</code> / <code>height</code>: the frame size.</li>
+<li><code>title</code>: <b>required for accessibility</b>, describing what's inside.</li>
+<li><code>loading="lazy"</code>: only load it when the user scrolls near it.</li>
+</ul>
+<p>Sites like YouTube and Google Maps have a "Share → Embed" button that gives you the iframe code to paste.</p>
+<p>🔒 Some sites refuse to be shown in frames, for security. And only embed sites you trust: an iframe runs someone else's page on yours.</p>
+<h4>Try it</h4>
+<ol>
+<li>See the embedded page in the Result. Is it really "inside" your page?</li>
+<li>Change the <code>width</code> and <code>height</code>.</li>
+<li>In Blocks, find the iframe. Notice it has no HTML children: its content is a different page.</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Try embedding a different site, such as <code>https://en.wikipedia.org</code>. Does it work?</li>
+<li>Look up the embed code on a video site, and add it to your page.</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Iframes</title>
+</head>
+<body>
+    <h1>A window to another page</h1>
+    <p>The box below is a different web page:</p>
+
+    <iframe src="https://example.com" title="The Example.com website" width="400" height="200"></iframe>
+
+    <p>Back in my own page again.</p>
+</body>
+</html>
+`
+    },
+    {
+      title: 'Fun interactive elements',
+      guide: `
+<h3>HTML can do more than you think 🪄</h3>
+<p>Several elements add interactivity <b>with no JavaScript at all</b>:</p>
+<ul>
+<li><code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code>: a click-to-open box, perfect for FAQs. Add the <code>open</code> attribute to start opened.</li>
+<li><code>&lt;progress value="70" max="100"&gt;</code>: a progress bar.</li>
+<li><code>&lt;meter value="0.6"&gt;</code>: a gauge within a known range (like a battery level).</li>
+<li><code>&lt;datalist&gt;</code>: gives a text input a list of suggestions.</li>
+<li><code>&lt;dialog&gt;</code>: a pop-up window (opened with JavaScript, or visible with the <code>open</code> attribute).</li>
+</ul>
+<p>Use <code>&lt;progress&gt;</code> for a task that's moving toward completion, and <code>&lt;meter&gt;</code> for a measurement (like disk space used).</p>
+<h4>Try it</h4>
+<ol>
+<li>Click the questions in the FAQ to open and close them.</li>
+<li>Change the progress <code>value</code>.</li>
+<li>Start typing a fruit in the input to see suggestions.</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Add a third FAQ question and answer.</li>
+<li>Make the first question open by default.</li>
+<li>Add a <code>&lt;meter&gt;</code> for "battery level" with <code>low</code>, <code>high</code> and <code>optimum</code> attributes. Look them up!</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Interactive elements</title>
+</head>
+<body>
+    <h1>FAQ</h1>
+
+    <details>
+        <summary>What is HTML?</summary>
+        <p>The language that gives web pages their structure.</p>
+    </details>
+
+    <details>
+        <summary>Is HTML a programming language?</summary>
+        <p>No. It describes content. It doesn't calculate or decide things.</p>
+    </details>
+
+    <h2>Download</h2>
+    <label for="dl">Progress:</label>
+    <progress id="dl" value="70" max="100">70%</progress>
+
+    <h2>Battery</h2>
+    <meter value="0.6">60%</meter>
+
+    <h2>Favourite fruit</h2>
+    <input list="fruits" name="fruit" placeholder="Start typing...">
+    <datalist id="fruits">
+        <option value="Apple">
+        <option value="Apricot">
+        <option value="Banana">
+        <option value="Blueberry">
+    </datalist>
+</body>
+</html>
+`
+    }
+  ],
+
+  /* ======================================================================
+     8. DOING IT RIGHT
+     ====================================================================== */
+  '✅ Doing it right': [
+    {
+      title: 'Accessible HTML',
+      guide: `
+<h3>A web for everyone ♿</h3>
+<p>Millions of people use the web with screen readers, keyboards only, voice control, or magnification. Good HTML makes your pages work for them, and it's mostly free if you use the right elements!</p>
+<h4>The checklist</h4>
+<ol>
+<li><b>Set the language:</b> <code>&lt;html lang="en"&gt;</code>.</li>
+<li><b>Use real headings</b> in order: one <code>h1</code>, then <code>h2</code>, <code>h3</code>... never skipping levels for looks.</li>
+<li><b>Use semantic elements:</b> <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>...</li>
+<li><b>Write alt text</b> for meaningful images. Use <code>alt=""</code> for decorative ones.</li>
+<li><b>Label every form field</b> with <code>&lt;label for&gt;</code>.</li>
+<li><b>Make link text meaningful:</b> "Read the rules", not "click here".</li>
+<li><b>Use a real <code>&lt;button&gt;</code></b> for actions and <code>&lt;a&gt;</code> for navigation. They work with the keyboard for free.</li>
+<li><b>Don't rely on color alone</b> to show meaning, and keep good contrast (a CSS topic!).</li>
+</ol>
+<h4>Test yourself 🎹</h4>
+<p>Try using a page with only your keyboard: <b>Tab</b> moves between links and fields, <b>Enter</b> activates them. If you can't reach something, there's a problem.</p>
+<p>The page below has several mistakes. Can you find and fix them?</p>
+<h4>Bugs to fix</h4>
+<ol>
+<li>The image has no <code>alt</code>.</li>
+<li>The heading levels jump from <code>h1</code> to <code>h4</code>.</li>
+<li>The link text says "click here".</li>
+<li>The input has no label.</li>
+<li>The <code>&lt;html&gt;</code> tag has no <code>lang</code>.</li>
+</ol>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Fix all five bugs.</li>
+<li>Replace the "fake" button (a <code>div</code>) with a real <code>&lt;button&gt;</code>.</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Fix me!</title>
+</head>
+<body>
+    <h1>My bakery</h1>
+    <img src="https://picsum.photos/id/1080/300/200" width="300">
+
+    <h4>Opening hours</h4>
+    <p>Every day from 8 to 5.</p>
+
+    <p>To see the menu, <a href="menu.html">click here</a>.</p>
+
+    <input type="text" placeholder="Your email">
+    <div>Subscribe</div>
+</body>
+</html>
+`
+    },
+    {
+      title: 'Debugging your HTML',
+      guide: `
+<h3>When things go wrong 🐛</h3>
+<p>Browsers are very forgiving: they try to guess what you meant. That's helpful, but it hides mistakes. The Blocks pane shows how the browser really understood your code. Here are the classic bugs:</p>
+<h4>Common mistakes</h4>
+<ul>
+<li><b>Missing closing tag:</b> the element swallows everything after it.</li>
+<li><b>Wrong nesting order:</b> <code>&lt;b&gt;&lt;i&gt;text&lt;/b&gt;&lt;/i&gt;</code>.</li>
+<li><b>Missing quotes:</b> <code>&lt;a href="page.html&gt;</code> breaks the rest of the tag.</li>
+<li><b>Misspelled names:</b> <code>&lt;secton&gt;</code> or <code>scr="..."</code> do nothing.</li>
+<li><b>Wrong places:</b> a <code>&lt;li&gt;</code> outside a list, or a <code>&lt;div&gt;</code> inside a <code>&lt;p&gt;</code>.</li>
+<li><b>Duplicate ids:</b> every <code>id</code> must be unique.</li>
+</ul>
+<h4>Detective tools 🔎</h4>
+<ol>
+<li><b>Indent your code</b> to show the nesting: it makes mistakes jump out.</li>
+<li><b>Look at the Blocks pane:</b> if the structure isn't what you expected, find where it went off.</li>
+<li><b>Use a validator:</b> the <a href="https://validator.w3.org" target="_blank" rel="noopener">W3C Markup Validator</a> checks your HTML and explains errors.</li>
+<li><b>Use browser DevTools:</b> right-click a page, choose <b>Inspect</b>, and explore the real structure.</li>
+<li><b>Change one thing at a time</b> and test.</li>
+</ol>
+<h4>The code below has bugs</h4>
+<p>Find them using the Blocks pane. Hints: one tag is not closed, one is misspelled, and one attribute is missing its quote.</p>
+<h4>🏆 Challenges</h4>
+<ol>
+<li>Fix all the bugs in the code.</li>
+<li>Paste your fixed code into the W3C validator.</li>
+<li>Deliberately break your own page in a new way, and ask a friend to find it. 😈</li>
+</ol>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Buggy page</title>
+</head>
+<body>
+    <h1>Pet shop</h1>
+
+    <p>Welcome to the <strong>best pet shop in town!</p>
+
+    <secton>
+        <h2>Our animals</h2>
+        <ul>
+            <li>Cats</li>
+            <li>Dogs
+            <li>Parrots</li>
+        </ul>
+    </secton>
+
+    <p>Visit our <a href="https://example.com>website</a>.</p>
+</body>
+</html>
+`
+    }
+  ],
+
+  /* ======================================================================
+     9. PROJECT AND NEXT STEPS
+     ====================================================================== */
+  '🧭 Project and next steps': [
+    {
+      title: 'Mini project: all about me',
+      guide: `
+<h3>🎉 Your own web page!</h3>
+<p>Time to combine everything. Build a personal page about <b>you</b> (or a hobby, a pet, or a favourite game). The starting skeleton is here: now make it yours.</p>
+<h4>Mission checklist</h4>
+<ol>
+<li><b>Skeleton:</b> keep <code>doctype</code>, <code>html lang</code>, <code>meta charset</code>, and write a good <code>&lt;title&gt;</code>.</li>
+<li><b>Structure:</b> use <code>header</code>, <code>nav</code>, <code>main</code> (with at least two <code>section</code>s) and <code>footer</code>.</li>
+<li><b>Text:</b> one <code>h1</code>, <code>h2</code> headings for sections, paragraphs, and some <code>strong</code> / <code>em</code>.</li>
+<li><b>Lists:</b> at least one list: favourite foods, hobbies, goals...</li>
+<li><b>Images:</b> at least one image with good <code>alt</code> text.</li>
+<li><b>Links:</b> a nav that jumps to sections with <code>#ids</code>, and at least one external link.</li>
+<li><b>Table:</b> maybe your weekly schedule or top-5 list.</li>
+<li><b>Form:</b> a small "contact me" form with labels.</li>
+</ol>
+<h4>🌟 Stretch goals</h4>
+<ul>
+<li>Add a <code>&lt;details&gt;</code> FAQ section.</li>
+<li>Embed a video or an audio clip.</li>
+<li>Check your page with the W3C validator.</li>
+<li>Use only the keyboard to move around your page.</li>
+</ul>
+<p>When you're happy with the structure, it's time to make it pretty. Visit <a href="https://css.icantech.org" target="_blank" rel="noopener">css.icantech.org</a> to learn how to add colors, fonts and layouts. 🎨</p>
+`,
+      code: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>All about me</title>
+</head>
+<body>
+    <header>
+        <h1>All about me</h1>
+        <nav>
+            <!-- TODO: links to the sections below -->
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About</h2>
+            <p>Write something about yourself here.</p>
+        </section>
+
+        <!-- TODO: more sections: hobbies, favourites, contact... -->
+    </main>
+
+    <footer>
+        <p>&copy; 2026</p>
+    </footer>
+</body>
+</html>
+`
+    },
+    {
+      title: 'Resources and next steps',
+      guide: `
+<h3>You did it! 🎓</h3>
+<p>You now know the core of HTML: elements and attributes, nesting, text, links, images, page structure, tables, forms, media, and accessibility. That's a solid foundation for every web page on the internet.</p>
+
+<h4>🎨 Next stop: CSS</h4>
+<p>Your pages work and have good structure. Now make them beautiful! Continue with our sister site <b>CSS Intro</b>: <a href="https://css.icantech.org" target="_blank" rel="noopener">css.icantech.org</a>. It has lessons on colors, fonts, layout, animation and more.</p>
+
+<h4>📚 Documentation and learning</h4>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN Web Docs</a>: the best reference for every element and attribute, with free tutorials.</li>
+<li><a href="https://web.dev/learn/html" target="_blank" rel="noopener">web.dev: Learn HTML</a>: a free course from the Chrome team.</li>
+<li><a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp</a>: free, project-based courses.</li>
+<li><a href="https://www.theodinproject.com" target="_blank" rel="noopener">The Odin Project</a>: a full free web development path.</li>
+</ul>
+
+<h4>🔧 Tools</h4>
+<ul>
+<li><a href="https://validator.w3.org" target="_blank" rel="noopener">W3C Markup Validator</a>: find mistakes in your HTML.</li>
+<li><b>Browser DevTools:</b> right-click, then Inspect, on any page.</li>
+<li><a href="https://code.visualstudio.com" target="_blank" rel="noopener">VS Code</a>: a free, popular code editor.</li>
+<li><a href="https://www.w3.org/WAI/tips/designing/" target="_blank" rel="noopener">W3C accessibility tips</a>: short and practical.</li>
+</ul>
+
+<h4>🧪 Topics to explore next</h4>
+<ul>
+<li>CSS: styling and layout (start at css.icantech.org!)</li>
+<li>JavaScript: make pages react to clicks, type and time</li>
+<li>Responsive images: <code>&lt;picture&gt;</code> and <code>srcset</code></li>
+<li>Metadata for sharing: Open Graph tags, favicons, the <code>viewport</code> meta tag</li>
+<li>Publishing: GitHub Pages, Netlify, or any web host. Put your page online for the world to see!</li>
+<li>Accessibility (ARIA attributes) and SEO basics</li>
+</ul>
+
+<h4>💡 Advice for the road</h4>
+<ol>
+<li><b>Build real things:</b> a page for a club, a family recipe site, a fan page.</li>
+<li><b>View source:</b> right-click on pages you like and choose "View page source". HTML is open for everyone to learn from.</li>
+<li><b>Choose meaning over looks:</b> pick the element that <i>means</i> the right thing. CSS handles the appearance.</li>
+<li><b>Break things on purpose.</b> That's how you learn what each piece does.</li>
+</ol>
+
 <h4>🏆 Final challenge</h4>
-<ol>
-<li>Build a page all about you, using at least one element from every chapter.</li>
-<li>Check it with the Blocks pane: no warnings allowed!</li>
-</ol>
+<p>Put your "All about me" page online, and share it with someone. You're officially a web developer! 🌟</p>
 `,
       code: `
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>All about me</title>
-    </head>
-    <body>
-        <header>
-            <h1>All about me 🌟</h1>
-        </header>
-        <main>
-            <section>
-                <h2>Hello!</h2>
-                <p>Write a little about yourself here.</p>
-            </section>
-            <section>
-                <h2>Things I love</h2>
-                <ul>
-                    <li>Something</li>
-                    <li>Something else</li>
-                </ul>
-            </section>
-            <section>
-                <h2>My next adventure</h2>
-                <p>
-                    Learning CSS at
-                    <a href="https://css.icantech.org" target="_blank" rel="noopener">CSS Intro</a>
-                    🎨
-                </p>
-            </section>
-        </main>
-        <footer>
-            <p>Made with HTML by me.</p>
-        </footer>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <title>HTML Certificate</title>
+</head>
+<body>
+    <main>
+        <p><em>This certifies that</em></p>
+        <h1>YOU</h1>
+        <p><em>have nested elements like Russian dolls, closed every tag, and written alt text for every image.</em></p>
+
+        <h2>🏅 HTML Explorer 🏅</h2>
+
+        <p>Next adventure: <a href="https://css.icantech.org" target="_blank" rel="noopener">CSS Intro</a></p>
+    </main>
+</body>
 </html>
 `
     }
